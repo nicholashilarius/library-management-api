@@ -2,6 +2,8 @@
 
 Dikerjakan 25 Desember 2026.
 
+Angka di berkas ini adalah keadaan akhir Tahap 6. Angka terakhir ada di `docs/verifikasi-akhir.md`.
+
 ## Sebelum dan sesudah
 
 | Aspek | Sebelum (`kondisi-awal`) | Sesudah |

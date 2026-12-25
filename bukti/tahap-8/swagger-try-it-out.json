@@ -1,0 +1,486 @@
+[
+  {
+    "kasus": "server berjalan",
+    "method": "GET",
+    "path": "/health",
+    "url": "http://localhost:3000/api/v1/health",
+    "statusDiharapkan": 200,
+    "status": 200,
+    "statusTerdokumentasi": [
+      "200"
+    ],
+    "respons": {
+      "success": true,
+      "data": {
+        "status": "ok"
+      },
+      "error": null
+    }
+  },
+  {
+    "kasus": "tambah buku",
+    "method": "POST",
+    "path": "/books",
+    "url": "http://localhost:3000/api/v1/books",
+    "statusDiharapkan": 201,
+    "status": 201,
+    "statusTerdokumentasi": [
+      "201",
+      "400",
+      "409",
+      "500"
+    ],
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "db890b38-e062-4b0a-92b1-97507a979f65",
+        "createdAt": "2026-12-25T16:35:18.583Z",
+        "updatedAt": "2026-12-25T16:35:18.583Z",
+        "title": "Bumi",
+        "author": "Tere Liye",
+        "isbn": "9786020332956",
+        "category": "Fantasi",
+        "totalCopies": 2,
+        "availableCopies": 2
+      },
+      "error": null
+    }
+  },
+  {
+    "kasus": "daftar buku",
+    "method": "GET",
+    "path": "/books",
+    "url": "http://localhost:3000/api/v1/books?page=1&limit=10&sortBy=createdAt&order=asc",
+    "statusDiharapkan": 200,
+    "status": 200,
+    "statusTerdokumentasi": [
+      "200",
+      "400",
+      "500"
+    ],
+    "respons": {
+      "success": true,
+      "data": {
+        "items": [
+          {
+            "id": "db890b38-e062-4b0a-92b1-97507a979f65",
+            "createdAt": "2026-12-25T16:35:18.583Z",
+            "updatedAt": "2026-12-25T16:35:18.583Z",
+            "title": "Bumi",
+            "author": "Tere Liye",
+            "isbn": "9786020332956",
+            "category": "Fantasi",
+            "totalCopies": 2,
+            "availableCopies": 2
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 1,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "kasus": "lihat buku",
+    "method": "GET",
+    "path": "/books/{id}",
+    "url": "http://localhost:3000/api/v1/books/db890b38-e062-4b0a-92b1-97507a979f65",
+    "statusDiharapkan": 200,
+    "status": 200,
+    "statusTerdokumentasi": [
+      "200",
+      "404",
+      "500"
+    ],
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "db890b38-e062-4b0a-92b1-97507a979f65",
+        "createdAt": "2026-12-25T16:35:18.583Z",
+        "updatedAt": "2026-12-25T16:35:18.583Z",
+        "title": "Bumi",
+        "author": "Tere Liye",
+        "isbn": "9786020332956",
+        "category": "Fantasi",
+        "totalCopies": 2,
+        "availableCopies": 2
+      },
+      "error": null
+    }
+  },
+  {
+    "kasus": "ubah buku",
+    "method": "PATCH",
+    "path": "/books/{id}",
+    "url": "http://localhost:3000/api/v1/books/db890b38-e062-4b0a-92b1-97507a979f65",
+    "statusDiharapkan": 200,
+    "status": 200,
+    "statusTerdokumentasi": [
+      "200",
+      "400",
+      "404",
+      "409",
+      "500"
+    ],
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "db890b38-e062-4b0a-92b1-97507a979f65",
+        "createdAt": "2026-12-25T16:35:18.583Z",
+        "updatedAt": "2026-12-25T16:35:23.094Z",
+        "title": "Bumi (edisi revisi)",
+        "author": "Tere Liye",
+        "isbn": "9786020332956",
+        "category": "Fantasi",
+        "totalCopies": 2,
+        "availableCopies": 2
+      },
+      "error": null
+    }
+  },
+  {
+    "kasus": "tambah anggota",
+    "method": "POST",
+    "path": "/members",
+    "url": "http://localhost:3000/api/v1/members",
+    "statusDiharapkan": 201,
+    "status": 201,
+    "statusTerdokumentasi": [
+      "201",
+      "400",
+      "409",
+      "500"
+    ],
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "dc2b90bf-c302-44aa-827d-6b1e78ce678e",
+        "createdAt": "2026-12-25T16:35:24.654Z",
+        "updatedAt": "2026-12-25T16:35:24.654Z",
+        "name": "Siti",
+        "email": "siti@example.com",
+        "phone": "0812",
+        "membershipType": "student"
+      },
+      "error": null
+    }
+  },
+  {
+    "kasus": "daftar anggota",
+    "method": "GET",
+    "path": "/members",
+    "url": "http://localhost:3000/api/v1/members?page=1&limit=10&sortBy=createdAt&order=asc",
+    "statusDiharapkan": 200,
+    "status": 200,
+    "statusTerdokumentasi": [
+      "200",
+      "400",
+      "500"
+    ],
+    "respons": {
+      "success": true,
+      "data": {
+        "items": [
+          {
+            "id": "dc2b90bf-c302-44aa-827d-6b1e78ce678e",
+            "createdAt": "2026-12-25T16:35:24.654Z",
+            "updatedAt": "2026-12-25T16:35:24.654Z",
+            "name": "Siti",
+            "email": "siti@example.com",
+            "phone": "0812",
+            "membershipType": "student"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 1,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "kasus": "lihat anggota",
+    "method": "GET",
+    "path": "/members/{id}",
+    "url": "http://localhost:3000/api/v1/members/dc2b90bf-c302-44aa-827d-6b1e78ce678e",
+    "statusDiharapkan": 200,
+    "status": 200,
+    "statusTerdokumentasi": [
+      "200",
+      "404",
+      "500"
+    ],
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "dc2b90bf-c302-44aa-827d-6b1e78ce678e",
+        "createdAt": "2026-12-25T16:35:24.654Z",
+        "updatedAt": "2026-12-25T16:35:24.654Z",
+        "name": "Siti",
+        "email": "siti@example.com",
+        "phone": "0812",
+        "membershipType": "student"
+      },
+      "error": null
+    }
+  },
+  {
+    "kasus": "ubah anggota",
+    "method": "PATCH",
+    "path": "/members/{id}",
+    "url": "http://localhost:3000/api/v1/members/dc2b90bf-c302-44aa-827d-6b1e78ce678e",
+    "statusDiharapkan": 200,
+    "status": 200,
+    "statusTerdokumentasi": [
+      "200",
+      "400",
+      "404",
+      "409",
+      "500"
+    ],
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "dc2b90bf-c302-44aa-827d-6b1e78ce678e",
+        "createdAt": "2026-12-25T16:35:24.654Z",
+        "updatedAt": "2026-12-25T16:35:29.438Z",
+        "name": "Siti",
+        "email": "siti@example.com",
+        "phone": "0899",
+        "membershipType": "student"
+      },
+      "error": null
+    }
+  },
+  {
+    "kasus": "pinjam buku",
+    "method": "POST",
+    "path": "/loans",
+    "url": "http://localhost:3000/api/v1/loans",
+    "statusDiharapkan": 201,
+    "status": 201,
+    "statusTerdokumentasi": [
+      "201",
+      "400",
+      "404",
+      "409",
+      "500"
+    ],
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "e6402a64-404c-4293-b0d8-cb7ba680d471",
+        "createdAt": "2026-12-25T16:35:31.213Z",
+        "updatedAt": "2026-12-25T16:35:31.213Z",
+        "bookId": "db890b38-e062-4b0a-92b1-97507a979f65",
+        "memberId": "dc2b90bf-c302-44aa-827d-6b1e78ce678e",
+        "issuedAt": "2026-12-25T16:35:31.212Z",
+        "dueAt": "2027-01-08T16:35:31.212Z",
+        "returnedAt": null,
+        "status": "active",
+        "lateFee": null
+      },
+      "error": null
+    }
+  },
+  {
+    "kasus": "daftar pinjaman",
+    "method": "GET",
+    "path": "/loans",
+    "url": "http://localhost:3000/api/v1/loans?page=1&limit=10&sortBy=createdAt&order=asc",
+    "statusDiharapkan": 200,
+    "status": 200,
+    "statusTerdokumentasi": [
+      "200",
+      "400",
+      "500"
+    ],
+    "respons": {
+      "success": true,
+      "data": {
+        "items": [
+          {
+            "id": "e6402a64-404c-4293-b0d8-cb7ba680d471",
+            "createdAt": "2026-12-25T16:35:31.213Z",
+            "updatedAt": "2026-12-25T16:35:31.213Z",
+            "bookId": "db890b38-e062-4b0a-92b1-97507a979f65",
+            "memberId": "dc2b90bf-c302-44aa-827d-6b1e78ce678e",
+            "issuedAt": "2026-12-25T16:35:31.212Z",
+            "dueAt": "2027-01-08T16:35:31.212Z",
+            "returnedAt": null,
+            "status": "active",
+            "lateFee": null
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 1,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "kasus": "hapus buku yang dipinjam",
+    "method": "DELETE",
+    "path": "/books/{id}",
+    "url": "http://localhost:3000/api/v1/books/db890b38-e062-4b0a-92b1-97507a979f65",
+    "statusDiharapkan": 409,
+    "status": 409,
+    "statusTerdokumentasi": [
+      "204",
+      "404",
+      "409",
+      "500"
+    ],
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "A book with active loans cannot be deleted",
+        "details": null
+      }
+    }
+  },
+  {
+    "kasus": "kembalikan buku",
+    "method": "POST",
+    "path": "/loans/{id}/return",
+    "url": "http://localhost:3000/api/v1/loans/e6402a64-404c-4293-b0d8-cb7ba680d471/return",
+    "statusDiharapkan": 200,
+    "status": 200,
+    "statusTerdokumentasi": [
+      "200",
+      "404",
+      "409",
+      "500"
+    ],
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "e6402a64-404c-4293-b0d8-cb7ba680d471",
+        "createdAt": "2026-12-25T16:35:31.213Z",
+        "updatedAt": "2026-12-25T16:35:36.493Z",
+        "bookId": "db890b38-e062-4b0a-92b1-97507a979f65",
+        "memberId": "dc2b90bf-c302-44aa-827d-6b1e78ce678e",
+        "issuedAt": "2026-12-25T16:35:31.212Z",
+        "dueAt": "2027-01-08T16:35:31.212Z",
+        "returnedAt": "2026-12-25T16:35:36.492Z",
+        "status": "returned",
+        "lateFee": 0,
+        "overdueDays": 0
+      },
+      "error": null
+    }
+  },
+  {
+    "kasus": "kembalikan dua kali",
+    "method": "POST",
+    "path": "/loans/{id}/return",
+    "url": "http://localhost:3000/api/v1/loans/e6402a64-404c-4293-b0d8-cb7ba680d471/return",
+    "statusDiharapkan": 409,
+    "status": 409,
+    "statusTerdokumentasi": [
+      "200",
+      "404",
+      "409",
+      "500"
+    ],
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "This loan has already been returned",
+        "details": null
+      }
+    }
+  },
+  {
+    "kasus": "ubah dengan body kosong",
+    "method": "PATCH",
+    "path": "/books/{id}",
+    "url": "http://localhost:3000/api/v1/books/db890b38-e062-4b0a-92b1-97507a979f65",
+    "statusDiharapkan": 400,
+    "status": 400,
+    "statusTerdokumentasi": [
+      "200",
+      "400",
+      "404",
+      "409",
+      "500"
+    ],
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Request validation failed",
+        "details": [
+          {
+            "field": "body",
+            "message": "Provide at least one field to update"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "kasus": "hapus buku",
+    "method": "DELETE",
+    "path": "/books/{id}",
+    "url": "http://localhost:3000/api/v1/books/db890b38-e062-4b0a-92b1-97507a979f65",
+    "statusDiharapkan": 204,
+    "status": 204,
+    "statusTerdokumentasi": [
+      "204",
+      "404",
+      "409",
+      "500"
+    ],
+    "respons": ""
+  },
+  {
+    "kasus": "hapus anggota",
+    "method": "DELETE",
+    "path": "/members/{id}",
+    "url": "http://localhost:3000/api/v1/members/dc2b90bf-c302-44aa-827d-6b1e78ce678e",
+    "statusDiharapkan": 204,
+    "status": 204,
+    "statusTerdokumentasi": [
+      "204",
+      "404",
+      "409",
+      "500"
+    ],
+    "respons": ""
+  },
+  {
+    "kasus": "lihat buku yang dihapus",
+    "method": "GET",
+    "path": "/books/{id}",
+    "url": "http://localhost:3000/api/v1/books/db890b38-e062-4b0a-92b1-97507a979f65",
+    "statusDiharapkan": 404,
+    "status": 404,
+    "statusTerdokumentasi": [
+      "200",
+      "404",
+      "500"
+    ],
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Book not found",
+        "details": null
+      }
+    }
+  }
+]

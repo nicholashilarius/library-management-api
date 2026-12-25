@@ -1,0 +1,20 @@
+cocok | GET /health | server berjalan | 200
+cocok | POST /books | tambah buku | 201
+cocok | GET /books | daftar buku | 200
+cocok | GET /books/{id} | lihat buku | 200
+cocok | PATCH /books/{id} | ubah buku | 200
+cocok | POST /members | tambah anggota | 201
+cocok | GET /members | daftar anggota | 200
+cocok | GET /members/{id} | lihat anggota | 200
+cocok | PATCH /members/{id} | ubah anggota | 200
+cocok | POST /loans | pinjam buku | 201
+cocok | GET /loans | daftar pinjaman | 200
+cocok | DELETE /books/{id} | hapus buku yang dipinjam | 409
+cocok | POST /loans/{id}/return | kembalikan buku | 200
+cocok | POST /loans/{id}/return | kembalikan dua kali | 409
+cocok | PATCH /books/{id} | ubah dengan body kosong | 400
+cocok | DELETE /books/{id} | hapus buku | 204
+cocok | DELETE /members/{id} | hapus anggota | 204
+cocok | GET /books/{id} | lihat buku yang dihapus | 404
+
+18 permintaan, 0 tidak cocok. Endpoint dicoba: 14 dari 14.

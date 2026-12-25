@@ -173,3 +173,23 @@ Pesan berikutnya hanya berisi alamat noreply GitHub (tidak disalin ke log ini).
 - Satu pemeriksaan urutan acak hanya menjalankan 166 tes, tetapi barisnya tetap berbunyi "166 passed". Ditemukan karena jumlahnya tidak 217.
 
 **Keputusan mahasiswa:** meminta Tahap 7 dikerjakan lalu berhenti. Hasilnya belum ditinjau.
+
+## 25 Desember 2026 - Tahap 8: Verifikasi akhir
+
+**Alat dan model:** Claude Code (aplikasi desktop, tab Code) dengan browser bawaannya, model Claude Opus 5.6.
+
+**Prompt mahasiswa (utuh):**
+
+> Kerjakan langkah 8, lalu berhenti: Verifikasi akhir: semua tes dan coverage, cocokkan Swagger, simpan git diff, commit lokal
+
+**Yang dikerjakan AI:**
+1. Meng-clone repo ke folder kosong, memasang dependensi dari nol, lalu menjalankan semua tes: 217 lulus, coverage baris 98,67%.
+2. Membandingkan respons dengan rekaman kode asli: 70 dari 70 identik.
+3. Mencoba 14 endpoint lewat "Try it out" di Swagger UI (18 permintaan) dan mencocokkannya dengan skema dokumen: semua cocok.
+4. Menyimpan `git diff` dan screenshot Swagger UI. Kode asli hanya bertambah 2 baris di `src/app.js`.
+
+**Kesalahan atau asumsi keliru dari AI:**
+- Skrip uji Swagger gagal dua kali sebelum berhasil. Pertama, tulisan tombol "Download" ikut terbaca sebagai isi respons. Kedua, id yang diisi tidak terpakai, sehingga permintaan memakai id contoh dari dokumen dan dijawab 404. Ini terlihat dari URL yang terekam. Skrip lalu diberi jeda serta pemeriksaan id dan status, dan data uji dikosongkan sebelum diulang.
+- Kedua kegagalan itu berasal dari skrip uji, bukan dari API atau dokumennya.
+
+**Keputusan mahasiswa:** meminta Tahap 8 dikerjakan lalu berhenti. Hasilnya belum ditinjau.

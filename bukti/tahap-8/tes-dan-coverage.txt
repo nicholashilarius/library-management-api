@@ -1,0 +1,33 @@
+------------------------|---------|----------|---------|---------|-------------------
+File                    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------------------|---------|----------|---------|---------|-------------------
+All files               |   98.67 |    99.44 |   97.82 |   98.67 |                   
+ src                    |   76.47 |    66.66 |       0 |   76.47 |                   
+  app.js                |     100 |      100 |     100 |     100 |                   
+  server.js             |       0 |        0 |       0 |       0 | 1-4               
+ src/controllers        |     100 |      100 |     100 |     100 |                   
+  library-controller.js |     100 |      100 |     100 |     100 |                   
+ src/data               |     100 |      100 |     100 |     100 |                   
+  json-repository.js    |     100 |      100 |     100 |     100 |                   
+  repositories.js       |     100 |      100 |     100 |     100 |                   
+ src/middleware         |     100 |      100 |     100 |     100 |                   
+  error-handler.js      |     100 |      100 |     100 |     100 |                   
+ src/openapi            |     100 |      100 |     100 |     100 |                   
+  swagger.js            |     100 |      100 |     100 |     100 |                   
+ src/routes             |     100 |      100 |     100 |     100 |                   
+  library-routes.js     |     100 |      100 |     100 |     100 |                   
+ src/services           |     100 |      100 |     100 |     100 |                   
+  library-service.js    |     100 |      100 |     100 |     100 |                   
+ src/utils              |     100 |      100 |     100 |     100 |                   
+  app-error.js          |     100 |      100 |     100 |     100 |                   
+  async-handler.js      |     100 |      100 |     100 |     100 |                   
+  pagination.js         |     100 |      100 |     100 |     100 |                   
+  validate.js           |     100 |      100 |     100 |     100 |                   
+ src/validation         |     100 |      100 |     100 |     100 |                   
+  schemas.js            |     100 |      100 |     100 |     100 |                   
+------------------------|---------|----------|---------|---------|-------------------
+Test Suites: 5 passed, 5 total
+Tests:       217 passed, 217 total
+Snapshots:   0 total
+Time:        3.967 s
+Ran all test suites.

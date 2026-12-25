@@ -1,0 +1,4 @@
+Respons API akhir (commit 2ea37f4) dibandingkan dengan rekaman kode asli (cc64b85).
+
+$ diff bukti/tahap-3/respons-normal.json <rekaman akhir>
+(tidak ada perbedaan: 70 respons identik)
