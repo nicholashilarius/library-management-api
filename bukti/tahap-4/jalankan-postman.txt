@@ -1,0 +1,31 @@
+cocok | Health | 200
+cocok | Books/Create book (201) | 201
+cocok | Books/Duplicate ISBN (409) | 409 A book with this ISBN already exists
+cocok | Books/Invalid book body (400 field errors) | 400 Request validation failed
+cocok | Books/Search, paginate and sort books | 200
+cocok | Books/Invalid pagination (400) | 400 Invalid query parameters
+cocok | Books/Get book (200) | 200
+cocok | Books/Missing book (404) | 404 Book not found
+cocok | Books/Update book (200) | 200
+BEDA  | Books/Delete book with active loan (409) | 204
+cocok | Members/Create member (201) | 201
+cocok | Members/Duplicate email (409) | 409 A member with this email already exists
+cocok | Members/Invalid member body (400 field errors) | 400 Request validation failed
+cocok | Members/List members (pagination and sorting) | 200
+cocok | Members/Get member (200) | 200
+cocok | Members/Update member (200) | 200
+BEDA  | Members/Delete member with active loan (409) | 204
+BEDA  | Loans/Issue loan 1 (201) | 404 Book not found
+BEDA  | Loans/Issue loan 2 (201) | 404 Book not found
+BEDA  | Loans/Issue loan 3 (201) | 404 Book not found
+BEDA  | Loans/Fourth active loan (409 limit) | 404 Book not found
+cocok | Loans/Issue with missing book (404) | 404 Book not found
+cocok | Loans/Issue with missing member (404) | 404 Book not found
+cocok | Loans/List overdue loans | 200
+cocok | Loans/List all loans | 200
+BEDA  | Loans/Return active loan (200; late fee if overdue) | 404 Route POST /api/v1/loans//return not found
+BEDA  | Loans/Return same loan again (409) | 404 Route POST /api/v1/loans//return not found
+cocok | Loans/Return missing loan (404) | 404 Loan not found
+BEDA  | Cleanup/Delete returned book (204) | 404 Book not found
+BEDA  | Cleanup/Delete member with remaining active loans (409) | 404 Member not found
+30 permintaan, 10 tidak sesuai namanya, asersi pm.test: 0

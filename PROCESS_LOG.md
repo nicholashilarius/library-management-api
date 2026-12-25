@@ -83,3 +83,25 @@ Pesan berikutnya hanya berisi alamat noreply GitHub (tidak disalin ke log ini).
 - Di Tahap 1, uji paralel hanya dijalankan sekali dan disimpulkan "hanya 1 buku tersimpan". Setelah diulang, hasilnya 1 atau 2 buku dan kadang muncul 500.
 
 **Keputusan mahasiswa:** meminta Tahap 3 dikerjakan lalu berhenti. Hasil baseline belum ditinjau.
+
+## 25 Desember 2026 - Tahap 4: Analisis read-only
+
+**Alat dan model:** Claude Code (aplikasi desktop, tab Code), model Claude Opus 5.6.
+
+**Prompt mahasiswa (utuh):**
+
+> Kerjakan langkah 4, lalu berhenti: Analisis read-only: susun temuan dari kode sumber tanpa mengubah berkas kode
+
+**Yang dikerjakan AI:**
+1. Membaca kode di `src/` dan menyusun dugaan.
+2. Menguji dugaan di salinan terpisah, lalu mengulangnya dari `bukti/tahap-4/cek-dugaan.mjs` dengan data di folder sementara.
+3. Menjalankan 30 permintaan koleksi Postman secara berurutan dengan skrip.
+4. Menulis `docs/analisis-kode.md`. `src/`, `data/`, dan `package.json` tidak berubah.
+
+**Ringkasan keluaran AI:** kontrak 14 endpoint, aturan bisnis beserta nomor baris, 12 temuan, dan ketidakcocokan README serta Postman dengan kode.
+
+**Kesalahan atau asumsi keliru dari AI:**
+- Di Tahap 1, AI menilai lokasi data yang ditulis tetap di kode perlu diubah agar API bisa diuji. Ternyata `filePath` bisa diganti dari tes, jadi perubahan itu tidak perlu.
+- Pernyataan yang belum diuji diberi label [K] di dokumen analisis.
+
+**Keputusan mahasiswa:** meminta Tahap 4 dikerjakan lalu berhenti. Hasil analisis belum ditinjau.
