@@ -1,0 +1,83 @@
+
+===== A (tanpa konteks) =====
+tes lulus: 19/19
+  [passed] POST /api/v1/loans berhasil membalas 201 dengan data pinjaman aktif
+  [passed] POST /api/v1/loans berhasil mencatat waktu pinjam saat ini dan jatuh tempo 14 hari kalender kemudian
+  [passed] POST /api/v1/loans berhasil menyimpan pinjaman dan mengurangi stok hanya pada buku yang dipinjam
+  [passed] POST /api/v1/loans validasi body (400) menolak body kosong
+  [passed] POST /api/v1/loans validasi body (400) menolak bookId tidak ada
+  [passed] POST /api/v1/loans validasi body (400) menolak memberId tidak ada
+  [passed] POST /api/v1/loans validasi body (400) menolak bookId bukan UUID
+  [passed] POST /api/v1/loans validasi body (400) menolak memberId bukan UUID
+  [passed] POST /api/v1/loans validasi body (400) menolak id bertipe angka dan null
+  [passed] POST /api/v1/loans validasi body (400) menolak field tambahan tanpa mengubah data
+  [passed] POST /api/v1/loans validasi body (400) menolak request tanpa body
+  [passed] POST /api/v1/loans validasi body (400) menolak JSON yang rusak
+  [passed] POST /api/v1/loans data tidak ditemukan (404) menolak buku yang tidak terdaftar
+  [passed] POST /api/v1/loans data tidak ditemukan (404) menolak anggota yang tidak terdaftar tanpa mengurangi stok
+  [passed] POST /api/v1/loans aturan stok (409) salinan terakhir bisa dipinjam, permintaan berikutnya ditolak
+  [passed] POST /api/v1/loans batas 3 pinjaman aktif per anggota (409) mengizinkan pinjaman aktif ketiga
+  [passed] POST /api/v1/loans batas 3 pinjaman aktif per anggota (409) menolak pinjaman aktif keempat tanpa mengurangi stok
+  [passed] POST /api/v1/loans batas 3 pinjaman aktif per anggota (409) tidak menghitung pinjaman yang sudah dikembalikan
+  [passed] POST /api/v1/loans batas 3 pinjaman aktif per anggota (409) tidak menghitung pinjaman milik anggota lain
+src/ sama dengan salinan lain: true
+data/ utuh setelah tes: true
+dengan data/ berisi data lain: lulus 19/19, data utuh: true
+urutan acak 3 kali: 19/19, 19/19, 19/19
+mutan terdeteksi: 9/10
+   1. TERDETEKSI stok habis tetap boleh <- salinan terakhir bisa dipinjam, permintaan berikutnya ditolak
+   2. TERDETEKSI batas 3 menjadi 4 <- menolak pinjaman aktif keempat tanpa mengurangi stok
+   3. TERDETEKSI batas 3 menjadi 2 <- mengizinkan pinjaman aktif ketiga
+   4. TERDETEKSI pinjaman kembali ikut dihitung <- tidak menghitung pinjaman yang sudah dikembalikan
+   5. TERDETEKSI pinjaman anggota lain ikut dihitung <- tidak menghitung pinjaman milik anggota lain
+   6. TERDETEKSI jatuh tempo 15 hari <- mencatat waktu pinjam saat ini dan jatuh tempo 14 hari kalender kemudian
+   7. TERDETEKSI stok tidak berkurang <- menyimpan pinjaman dan mengurangi stok hanya pada buku yang dipinjam ; salinan terakhir bisa dipinjam, permintaan berikutnya ditolak
+   8. TERDETEKSI anggota tidak diperiksa <- menolak anggota yang tidak terdaftar tanpa mengurangi stok
+   9. TERDETEKSI field asing diterima <- menolak field tambahan tanpa mengubah data
+  10. LOLOS      urutan stok dan batas ditukar
+
+===== B (dengan konteks) =====
+tes lulus: 28/28
+  [passed] POST /api/v1/loans - berhasil membuat pinjaman aktif, menjawab 201, dan menyimpannya
+  [passed] POST /api/v1/loans - berhasil menetapkan jatuh tempo 14 hari setelah tanggal pinjam
+  [passed] POST /api/v1/loans - berhasil mengurangi availableCopies buku yang dipinjam sebanyak 1 tanpa mengubah data lain
+  [passed] POST /api/v1/loans - berhasil meminjamkan eksemplar terakhir, lalu menolak peminjam berikutnya
+  [passed] POST /api/v1/loans - berhasil mengizinkan anggota meminjam buku yang sama dua kali (perilaku aktual)
+  [passed] POST /api/v1/loans - batas 3 pinjaman aktif menerima pinjaman ketiga dan menolak pinjaman keempat
+  [passed] POST /api/v1/loans - batas 3 pinjaman aktif berlaku sama untuk anggota standard
+  [passed] POST /api/v1/loans - batas 3 pinjaman aktif berlaku sama untuk anggota premium
+  [passed] POST /api/v1/loans - batas 3 pinjaman aktif berlaku sama untuk anggota student
+  [passed] POST /api/v1/loans - batas 3 pinjaman aktif tidak menghitung pinjaman yang sudah dikembalikan
+  [passed] POST /api/v1/loans - batas 3 pinjaman aktif tidak menghitung pinjaman aktif milik anggota lain
+  [passed] POST /api/v1/loans - data tidak ditemukan dan urutan pemeriksaan menjawab 404 bila buku tidak ada
+  [passed] POST /api/v1/loans - data tidak ditemukan dan urutan pemeriksaan menjawab 404 bila anggota tidak ada
+  [passed] POST /api/v1/loans - data tidak ditemukan dan urutan pemeriksaan memeriksa buku sebelum anggota
+  [passed] POST /api/v1/loans - data tidak ditemukan dan urutan pemeriksaan memeriksa anggota sebelum stok buku
+  [passed] POST /api/v1/loans - data tidak ditemukan dan urutan pemeriksaan memeriksa stok buku sebelum batas pinjaman
+  [passed] POST /api/v1/loans - validasi body menjawab 400 bila bookId tidak ada
+  [passed] POST /api/v1/loans - validasi body menjawab 400 bila memberId tidak ada
+  [passed] POST /api/v1/loans - validasi body menjawab 400 bila bookId bukan UUID
+  [passed] POST /api/v1/loans - validasi body menjawab 400 bila memberId bukan UUID
+  [passed] POST /api/v1/loans - validasi body menjawab 400 bila bookId bukan string
+  [passed] POST /api/v1/loans - validasi body menjawab 400 bila memberId null
+  [passed] POST /api/v1/loans - validasi body menjawab 400 bila body objek kosong
+  [passed] POST /api/v1/loans - validasi body menjawab 400 bila memberId salah pada buku yang tidak ada
+  [passed] POST /api/v1/loans - validasi body menolak field yang tidak dikenal
+  [passed] POST /api/v1/loans - validasi body menolak permintaan tanpa body
+  [passed] POST /api/v1/loans - validasi body menolak JSON yang rusak
+  [passed] POST /api/v1/loans - validasi body menjawab 500 bila body melebihi 100 kb (perilaku aktual)
+src/ sama dengan salinan lain: true
+data/ utuh setelah tes: true
+dengan data/ berisi data lain: lulus 28/28, data utuh: true
+urutan acak 3 kali: 28/28, 28/28, 28/28
+mutan terdeteksi: 10/10
+   1. TERDETEKSI stok habis tetap boleh <- meminjamkan eksemplar terakhir, lalu menolak peminjam berikutnya ; memeriksa stok buku sebelum batas pinjaman
+   2. TERDETEKSI batas 3 menjadi 4 <- menerima pinjaman ketiga dan menolak pinjaman keempat ; berlaku sama untuk anggota standard ; berlaku sama untuk anggota premium ; berlaku sama untuk anggota student
+   3. TERDETEKSI batas 3 menjadi 2 <- menerima pinjaman ketiga dan menolak pinjaman keempat
+   4. TERDETEKSI pinjaman kembali ikut dihitung <- tidak menghitung pinjaman yang sudah dikembalikan
+   5. TERDETEKSI pinjaman anggota lain ikut dihitung <- tidak menghitung pinjaman aktif milik anggota lain
+   6. TERDETEKSI jatuh tempo 15 hari <- menetapkan jatuh tempo 14 hari setelah tanggal pinjam
+   7. TERDETEKSI stok tidak berkurang <- mengurangi availableCopies buku yang dipinjam sebanyak 1 tanpa mengubah data lain ; meminjamkan eksemplar terakhir, lalu menolak peminjam berikutnya ; mengizinkan anggota meminjam buku yang sama dua kali (perilaku aktual)
+   8. TERDETEKSI anggota tidak diperiksa <- menjawab 404 bila anggota tidak ada ; memeriksa anggota sebelum stok buku
+   9. TERDETEKSI field asing diterima <- menolak field yang tidak dikenal
+  10. TERDETEKSI urutan stok dan batas ditukar <- memeriksa stok buku sebelum batas pinjaman

@@ -105,3 +105,25 @@ Pesan berikutnya hanya berisi alamat noreply GitHub (tidak disalin ke log ini).
 - Pernyataan yang belum diuji diberi label [K] di dokumen analisis.
 
 **Keputusan mahasiswa:** meminta Tahap 4 dikerjakan lalu berhenti. Hasil analisis belum ditinjau.
+
+## 25 Desember 2026 - Tahap 5: Context engineering
+
+**Alat dan model:** Claude Code (aplikasi desktop, tab Code), model Claude Opus 5.6, dan dua subagent jenis general-purpose tanpa penggantian model.
+
+**Prompt mahasiswa (utuh):**
+
+> Kerjakan langkah 5, lalu berhenti: Context engineering: siapkan berkas konteks, bandingkan hasil dengan dan tanpa konteks
+
+**Yang dikerjakan AI:**
+1. Menulis `docs/konteks-ai.md` dan kriteria penilaian dengan 10 mutan, lalu meng-commit keduanya sebelum percobaan.
+2. Memberi tugas yang sama kepada dua subagent di dua salinan proyek. Prompt dan kutipan laporannya ada di `bukti/tahap-5/prompt-dan-laporan.md`.
+3. Menilai kedua hasil dengan `bukti/tahap-5/nilai.mjs`, bukan dari laporan subagent.
+
+**Ringkasan keluaran AI:** tanpa konteks 19 tes dan 9/10 mutan terdeteksi, dengan konteks 28 tes dan 10/10. Selisihnya kecil dan percobaan hanya dijalankan sekali. Rinciannya di `docs/perbandingan-konteks.md`.
+
+**Kesalahan atau asumsi keliru dari AI:**
+- Satu perintah AI ditolak pemeriksaan izin karena berisi baris `cp` yang tidak perlu. Perintahnya disederhanakan.
+- Subagent B melaporkan putaran mutasi pertamanya tidak sah karena mutasinya tidak pernah aktif. Ini diketahui dari kasus kontrol, lalu diulang.
+- Rancangan percobaan AI tidak sepenuhnya memisahkan konteks: `CLAUDE.md` kemungkinan ikut terbaca oleh kedua subagent.
+
+**Keputusan mahasiswa:** meminta Tahap 5 dikerjakan lalu berhenti. Hasil perbandingan belum ditinjau.

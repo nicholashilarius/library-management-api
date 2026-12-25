@@ -35,6 +35,7 @@ Bentuk respons: `{ success, data, error }`. Saat gagal: `data` null dan `error` 
 - Urutan pemeriksaan `POST /loans`: validasi 400, buku 404, anggota 404, stok habis 409, batas pinjaman 409.
 - Stok habis dan batas 3 pinjaman sama-sama 409. Bedakan lewat `error.message`. Untuk menguji batas pinjaman, stok harus lebih dari 3.
 - Hanya pinjaman berstatus `active` yang dihitung ke batas 3. Batas ini sama untuk semua `membershipType`.
+- Anggota boleh meminjam buku yang sama lebih dari sekali selama stok ada.
 - Meminjam mengurangi `availableCopies` 1, mengembalikan menambah 1. Jatuh tempo 14 hari setelah `issuedAt`.
 - Denda 10 per hari penuh. `overdueDays` baru ada setelah pengembalian.
 - Field yang tidak dikenal di body ditolak 400.
