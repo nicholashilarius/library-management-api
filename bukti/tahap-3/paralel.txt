@@ -1,0 +1,11 @@
+[1] 10 POST /books paralel: status 500,201,201,201,201,201,201,201,201,201 | buku tersimpan: 2
+[1] 3 POST /loans paralel, stok 1: status 201,201,201 | pinjaman tersimpan: 1, availableCopies: 0
+[2] 10 POST /books paralel: status 201,201,201,201,201,201,201,201,201,201 | buku tersimpan: 1
+[2] 3 POST /loans paralel, stok 1: status 500,201,201 | pinjaman tersimpan: 1, availableCopies: 0
+[3] 10 POST /books paralel: status 201,201,201,201,201,201,201,201,201,201 | buku tersimpan: 1
+[3] 3 POST /loans paralel, stok 1: status 201,201,201 | pinjaman tersimpan: 1, availableCopies: 0
+[4] 10 POST /books paralel: status 201,201,201,201,201,201,201,201,201,201 | buku tersimpan: 1
+[4] 3 POST /loans paralel, stok 1: status 500,201,500 | pinjaman tersimpan: 1, availableCopies: 0
+[5] 10 POST /books paralel: status 201,500,201,201,201,201,201,201,201,201 | buku tersimpan: 2
+[5] 3 POST /loans paralel, stok 1: status 500,201,201 | pinjaman tersimpan: 1, availableCopies: 0
+Berkas .tmp yang tertinggal di data/: 6

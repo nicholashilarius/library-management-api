@@ -1,0 +1,107 @@
+Library API listening at http://localhost:3111/api/v1
+PayloadTooLargeError: request entity too large
+    at readStream (<proyek>\node_modules\raw-body\index.js:163:17)
+    at getRawBody (<proyek>\node_modules\raw-body\index.js:116:12)
+    at read (<proyek>\node_modules\body-parser\lib\read.js:113:3)
+    at jsonParser (<proyek>\node_modules\body-parser\lib\types\json.js:60:5)
+    at Layer.handleRequest (<proyek>\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (<proyek>\node_modules\router\index.js:342:13)
+    at <proyek>\node_modules\router\index.js:297:9
+    at processParams (<proyek>\node_modules\router\index.js:582:12)
+    at next (<proyek>\node_modules\router\index.js:291:5)
+    at router.handle (<proyek>\node_modules\router\index.js:186:3) {
+  expected: 110091,
+  length: 110091,
+  limit: 102400,
+  type: 'entity.too.large'
+}
+TypeError: term.toLocaleLowerCase is not a function
+    at contains (file:///<proyek>/src/services/library-service.js:6:83)
+    at file:///<proyek>/src/services/library-service.js:11:107
+    at Array.filter (<anonymous>)
+    at Object.listBooks (file:///<proyek>/src/services/library-service.js:11:90)
+    at async listBooks (file:///<proyek>/src/controllers/library-controller.js:7:42)
+TypeError: (query.order ?? "asc").toLowerCase is not a function
+    at paginateAndSort (file:///<proyek>/src/utils/pagination.js:7:40)
+    at Object.listBooks (file:///<proyek>/src/services/library-service.js:12:12)
+    at async listBooks (file:///<proyek>/src/controllers/library-controller.js:7:42)
+URIError: Failed to decode param '%E0%A4%A'
+    at decodeURIComponent (<anonymous>)
+    at decodeParam (<proyek>\node_modules\router\lib\layer.js:225:12)
+    at Array.match (<proyek>\node_modules\path-to-regexp\dist\index.js:244:32)
+    at Layer.match (<proyek>\node_modules\router\lib\layer.js:192:31)
+    at matchLayer (<proyek>\node_modules\router\index.js:519:18)
+    at next (<proyek>\node_modules\router\index.js:237:15)
+    at router.handle (<proyek>\node_modules\router\index.js:186:3)
+    at router (<proyek>\node_modules\router\index.js:60:12)
+    at Layer.handleRequest (<proyek>\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (<proyek>\node_modules\router\index.js:342:13) {
+  status: 400
+}
+Error: EPERM: operation not permitted, rename '<proyek>\data\55f2c5db-e9b2-4616-a7e1-4bee378136fe.tmp' -> '<proyek>\data\books.json'
+    at async rename (node:internal/fs/promises:785:10)
+    at async write (file:///<proyek>/src/data/json-repository.js:31:7)
+    at async JsonRepository.create (file:///<proyek>/src/data/json-repository.js:41:5)
+    at async createBook (file:///<proyek>/src/controllers/library-controller.js:9:43) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'rename',
+  path: '<proyek>\\data\\55f2c5db-e9b2-4616-a7e1-4bee378136fe.tmp',
+  dest: '<proyek>\\data\\books.json'
+}
+Error: EPERM: operation not permitted, rename '<proyek>\data\0049bef5-c38c-48a6-88aa-e3d984f46281.tmp' -> '<proyek>\data\books.json'
+    at async rename (node:internal/fs/promises:785:10)
+    at async write (file:///<proyek>/src/data/json-repository.js:31:7) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'rename',
+  path: '<proyek>\\data\\0049bef5-c38c-48a6-88aa-e3d984f46281.tmp',
+  dest: '<proyek>\\data\\books.json'
+}
+Error: EPERM: operation not permitted, rename '<proyek>\data\cf393d60-83d0-497a-a79c-7dee49271fc5.tmp' -> '<proyek>\data\books.json'
+    at async rename (node:internal/fs/promises:785:10)
+    at async write (file:///<proyek>/src/data/json-repository.js:31:7)
+    at async JsonRepository.update (file:///<proyek>/src/data/json-repository.js:54:5)
+    at async Object.issueLoan (file:///<proyek>/src/services/library-service.js:60:5)
+    at async issueLoan (file:///<proyek>/src/controllers/library-controller.js:17:42) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'rename',
+  path: '<proyek>\\data\\cf393d60-83d0-497a-a79c-7dee49271fc5.tmp',
+  dest: '<proyek>\\data\\books.json'
+}
+Error: EPERM: operation not permitted, rename '<proyek>\data\d969b1a1-c8ac-43b1-8eda-9ee710db643f.tmp' -> '<proyek>\data\books.json'
+    at async rename (node:internal/fs/promises:785:10)
+    at async write (file:///<proyek>/src/data/json-repository.js:31:7)
+    at async JsonRepository.update (file:///<proyek>/src/data/json-repository.js:54:5)
+    at async Object.issueLoan (file:///<proyek>/src/services/library-service.js:60:5)
+    at async issueLoan (file:///<proyek>/src/controllers/library-controller.js:17:42) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'rename',
+  path: '<proyek>\\data\\d969b1a1-c8ac-43b1-8eda-9ee710db643f.tmp',
+  dest: '<proyek>\\data\\books.json'
+}
+Error: EPERM: operation not permitted, rename '<proyek>\data\e358f959-2f5e-4a9c-a58d-fc4d35673fd5.tmp' -> '<proyek>\data\books.json'
+    at async rename (node:internal/fs/promises:785:10)
+    at async write (file:///<proyek>/src/data/json-repository.js:31:7)
+    at async JsonRepository.create (file:///<proyek>/src/data/json-repository.js:41:5)
+    at async createBook (file:///<proyek>/src/controllers/library-controller.js:9:43) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'rename',
+  path: '<proyek>\\data\\e358f959-2f5e-4a9c-a58d-fc4d35673fd5.tmp',
+  dest: '<proyek>\\data\\books.json'
+}
+Error: EPERM: operation not permitted, rename '<proyek>\data\059ceb42-9c89-40c7-b77f-c998afa6c186.tmp' -> '<proyek>\data\books.json'
+    at async rename (node:internal/fs/promises:785:10)
+    at async write (file:///<proyek>/src/data/json-repository.js:31:7)
+    at async JsonRepository.update (file:///<proyek>/src/data/json-repository.js:54:5)
+    at async Object.issueLoan (file:///<proyek>/src/services/library-service.js:60:5)
+    at async issueLoan (file:///<proyek>/src/controllers/library-controller.js:17:42) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'rename',
+  path: '<proyek>\\data\\059ceb42-9c89-40c7-b77f-c998afa6c186.tmp',
+  dest: '<proyek>\\data\\books.json'
+}

@@ -1,0 +1,10 @@
+Kondisi awal (tag kondisi-awal, commit cc64b85)
+
+$ npm test
+npm error Missing script: "test"
+
+$ git ls-tree -r --name-only kondisi-awal | grep -iE "test|spec|openapi|swagger"
+(tidak ada berkas)
+
+$ grep -ciE "swagger|openapi|jest|vitest|mocha|supertest" package.json
+0

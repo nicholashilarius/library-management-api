@@ -1,0 +1,1818 @@
+[
+  {
+    "endpoint": "GET /health",
+    "kasus": "sukses",
+    "permintaan": {
+      "method": "GET",
+      "path": "/health",
+      "body": null
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "status": "ok"
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "POST /books",
+    "kasus": "sukses",
+    "permintaan": {
+      "method": "POST",
+      "path": "/books",
+      "body": {
+        "title": "Buku 1",
+        "author": "Penulis 1",
+        "isbn": "9780000000001",
+        "category": "Fiksi",
+        "totalCopies": 2
+      }
+    },
+    "status": 201,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "<id-1>",
+        "createdAt": "<waktu>",
+        "updatedAt": "<waktu>",
+        "title": "Buku 1",
+        "author": "Penulis 1",
+        "isbn": "9780000000001",
+        "category": "Fiksi",
+        "totalCopies": 2,
+        "availableCopies": 2
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "POST /books",
+    "kasus": "sukses, stok 1",
+    "permintaan": {
+      "method": "POST",
+      "path": "/books",
+      "body": {
+        "title": "Buku 2",
+        "author": "Penulis 2",
+        "isbn": "9780000000002",
+        "category": "Sains",
+        "totalCopies": 1
+      }
+    },
+    "status": 201,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "<id-2>",
+        "createdAt": "<waktu>",
+        "updatedAt": "<waktu>",
+        "title": "Buku 2",
+        "author": "Penulis 2",
+        "isbn": "9780000000002",
+        "category": "Sains",
+        "totalCopies": 1,
+        "availableCopies": 1
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "POST /books",
+    "kasus": "sukses, stok 5",
+    "permintaan": {
+      "method": "POST",
+      "path": "/books",
+      "body": {
+        "title": "Buku 3",
+        "author": "Penulis 3",
+        "isbn": "9780000000003",
+        "category": "Fiksi",
+        "totalCopies": 5
+      }
+    },
+    "status": 201,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "<id-3>",
+        "createdAt": "<waktu>",
+        "updatedAt": "<waktu>",
+        "title": "Buku 3",
+        "author": "Penulis 3",
+        "isbn": "9780000000003",
+        "category": "Fiksi",
+        "totalCopies": 5,
+        "availableCopies": 5
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "POST /books",
+    "kasus": "ISBN duplikat",
+    "permintaan": {
+      "method": "POST",
+      "path": "/books",
+      "body": {
+        "title": "Buku 1",
+        "author": "Penulis 1",
+        "isbn": "9780000000001",
+        "category": "Fiksi",
+        "totalCopies": 2
+      }
+    },
+    "status": 409,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "A book with this ISBN already exists",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "POST /books",
+    "kasus": "body kosong {}",
+    "permintaan": {
+      "method": "POST",
+      "path": "/books",
+      "body": {}
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Request validation failed",
+        "details": [
+          {
+            "field": "title",
+            "message": "Invalid input: expected string, received undefined"
+          },
+          {
+            "field": "author",
+            "message": "Invalid input: expected string, received undefined"
+          },
+          {
+            "field": "isbn",
+            "message": "Invalid input: expected string, received undefined"
+          },
+          {
+            "field": "category",
+            "message": "Invalid input: expected string, received undefined"
+          },
+          {
+            "field": "totalCopies",
+            "message": "Invalid input: expected number, received undefined"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "endpoint": "POST /books",
+    "kasus": "tanpa body",
+    "permintaan": {
+      "method": "POST",
+      "path": "/books",
+      "body": null
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Request validation failed",
+        "details": [
+          {
+            "field": "body",
+            "message": "Invalid input: expected object, received undefined"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "endpoint": "POST /books",
+    "kasus": "field asing",
+    "permintaan": {
+      "method": "POST",
+      "path": "/books",
+      "body": {
+        "title": "Buku 4",
+        "author": "Penulis 4",
+        "isbn": "9780000000004",
+        "category": "Fiksi",
+        "totalCopies": 2,
+        "availableCopies": 9
+      }
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Request validation failed",
+        "details": [
+          {
+            "field": "body",
+            "message": "Unrecognized key: \"availableCopies\""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "endpoint": "POST /books",
+    "kasus": "totalCopies 0",
+    "permintaan": {
+      "method": "POST",
+      "path": "/books",
+      "body": {
+        "title": "Buku 4",
+        "author": "Penulis 4",
+        "isbn": "9780000000004",
+        "category": "Fiksi",
+        "totalCopies": 0
+      }
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Request validation failed",
+        "details": [
+          {
+            "field": "totalCopies",
+            "message": "Total copies must be at least 1"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "endpoint": "POST /books",
+    "kasus": "ISBN 9 karakter",
+    "permintaan": {
+      "method": "POST",
+      "path": "/books",
+      "body": {
+        "title": "Buku 4",
+        "author": "Penulis 4",
+        "isbn": "123456789",
+        "category": "Fiksi",
+        "totalCopies": 2
+      }
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Request validation failed",
+        "details": [
+          {
+            "field": "isbn",
+            "message": "ISBN must be at least 10 characters"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "endpoint": "POST /books",
+    "kasus": "JSON rusak",
+    "permintaan": {
+      "method": "POST",
+      "path": "/books",
+      "body": "{\"title\":"
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Unexpected end of JSON input",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "POST /books",
+    "kasus": "body di atas 100 kb",
+    "permintaan": {
+      "method": "POST",
+      "path": "/books",
+      "body": "title berisi 110000 huruf x"
+    },
+    "status": 500,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "An unexpected error occurred",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "GET /books",
+    "kasus": "sukses",
+    "permintaan": {
+      "method": "GET",
+      "path": "/books",
+      "body": null
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "items": [
+          {
+            "id": "<id-1>",
+            "createdAt": "<waktu>",
+            "updatedAt": "<waktu>",
+            "title": "Buku 1",
+            "author": "Penulis 1",
+            "isbn": "9780000000001",
+            "category": "Fiksi",
+            "totalCopies": 2,
+            "availableCopies": 2
+          },
+          {
+            "id": "<id-2>",
+            "createdAt": "<waktu>",
+            "updatedAt": "<waktu>",
+            "title": "Buku 2",
+            "author": "Penulis 2",
+            "isbn": "9780000000002",
+            "category": "Sains",
+            "totalCopies": 1,
+            "availableCopies": 1
+          },
+          {
+            "id": "<id-3>",
+            "createdAt": "<waktu>",
+            "updatedAt": "<waktu>",
+            "title": "Buku 3",
+            "author": "Penulis 3",
+            "isbn": "9780000000003",
+            "category": "Fiksi",
+            "totalCopies": 5,
+            "availableCopies": 5
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 3,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "GET /books",
+    "kasus": "filter category",
+    "permintaan": {
+      "method": "GET",
+      "path": "/books?category=sains",
+      "body": null
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "items": [
+          {
+            "id": "<id-2>",
+            "createdAt": "<waktu>",
+            "updatedAt": "<waktu>",
+            "title": "Buku 2",
+            "author": "Penulis 2",
+            "isbn": "9780000000002",
+            "category": "Sains",
+            "totalCopies": 1,
+            "availableCopies": 1
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 1,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "GET /books",
+    "kasus": "urut title desc, limit 1, page 2",
+    "permintaan": {
+      "method": "GET",
+      "path": "/books?sortBy=title&order=desc&limit=1&page=2",
+      "body": null
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "items": [
+          {
+            "id": "<id-2>",
+            "createdAt": "<waktu>",
+            "updatedAt": "<waktu>",
+            "title": "Buku 2",
+            "author": "Penulis 2",
+            "isbn": "9780000000002",
+            "category": "Sains",
+            "totalCopies": 1,
+            "availableCopies": 1
+          }
+        ],
+        "pagination": {
+          "page": 2,
+          "limit": 1,
+          "total": 3,
+          "totalPages": 3
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "GET /books",
+    "kasus": "page melewati akhir",
+    "permintaan": {
+      "method": "GET",
+      "path": "/books?page=99",
+      "body": null
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "items": [],
+        "pagination": {
+          "page": 99,
+          "limit": 10,
+          "total": 3,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "GET /books",
+    "kasus": "limit 0",
+    "permintaan": {
+      "method": "GET",
+      "path": "/books?limit=0",
+      "body": null
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Invalid query parameters",
+        "details": [
+          {
+            "field": "limit",
+            "message": "Must be an integer between 1 and 100"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "endpoint": "GET /books",
+    "kasus": "limit 101",
+    "permintaan": {
+      "method": "GET",
+      "path": "/books?limit=101",
+      "body": null
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Invalid query parameters",
+        "details": [
+          {
+            "field": "limit",
+            "message": "Must be an integer between 1 and 100"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "endpoint": "GET /books",
+    "kasus": "sortBy tidak dikenal",
+    "permintaan": {
+      "method": "GET",
+      "path": "/books?sortBy=warna",
+      "body": null
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Invalid query parameters",
+        "details": [
+          {
+            "field": "sortBy",
+            "message": "Must be one of: title, author, category, isbn, totalCopies, availableCopies, createdAt"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "endpoint": "GET /books",
+    "kasus": "order tidak dikenal",
+    "permintaan": {
+      "method": "GET",
+      "path": "/books?order=naik",
+      "body": null
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Invalid query parameters",
+        "details": [
+          {
+            "field": "order",
+            "message": "Must be asc or desc"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "endpoint": "GET /books",
+    "kasus": "title ditulis dua kali",
+    "permintaan": {
+      "method": "GET",
+      "path": "/books?title=a&title=b",
+      "body": null
+    },
+    "status": 500,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "An unexpected error occurred",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "GET /books",
+    "kasus": "order ditulis dua kali",
+    "permintaan": {
+      "method": "GET",
+      "path": "/books?order=asc&order=desc",
+      "body": null
+    },
+    "status": 500,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "An unexpected error occurred",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "GET /books/:id",
+    "kasus": "sukses",
+    "permintaan": {
+      "method": "GET",
+      "path": "/books/<id-1>",
+      "body": null
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "<id-1>",
+        "createdAt": "<waktu>",
+        "updatedAt": "<waktu>",
+        "title": "Buku 1",
+        "author": "Penulis 1",
+        "isbn": "9780000000001",
+        "category": "Fiksi",
+        "totalCopies": 2,
+        "availableCopies": 2
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "GET /books/:id",
+    "kasus": "id tidak ada",
+    "permintaan": {
+      "method": "GET",
+      "path": "/books/00000000-0000-4000-8000-000000000000",
+      "body": null
+    },
+    "status": 404,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Book not found",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "GET /books/:id",
+    "kasus": "id bukan UUID",
+    "permintaan": {
+      "method": "GET",
+      "path": "/books/abc",
+      "body": null
+    },
+    "status": 404,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Book not found",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "GET /books/:id",
+    "kasus": "encoding URL rusak",
+    "permintaan": {
+      "method": "GET",
+      "path": "/books/%E0%A4%A",
+      "body": null
+    },
+    "status": 500,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "An unexpected error occurred",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "PATCH /books/:id",
+    "kasus": "sukses",
+    "permintaan": {
+      "method": "PATCH",
+      "path": "/books/<id-1>",
+      "body": {
+        "title": "Buku 1 revisi"
+      }
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "<id-1>",
+        "createdAt": "<waktu>",
+        "updatedAt": "<waktu>",
+        "title": "Buku 1 revisi",
+        "author": "Penulis 1",
+        "isbn": "9780000000001",
+        "category": "Fiksi",
+        "totalCopies": 2,
+        "availableCopies": 2
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "PATCH /books/:id",
+    "kasus": "body kosong {}",
+    "permintaan": {
+      "method": "PATCH",
+      "path": "/books/<id-1>",
+      "body": {}
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Request validation failed",
+        "details": [
+          {
+            "field": "body",
+            "message": "Provide at least one field to update"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "endpoint": "PATCH /books/:id",
+    "kasus": "ISBN milik buku lain",
+    "permintaan": {
+      "method": "PATCH",
+      "path": "/books/<id-1>",
+      "body": {
+        "isbn": "9780000000002"
+      }
+    },
+    "status": 409,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "A book with this ISBN already exists",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "PATCH /books/:id",
+    "kasus": "id tidak ada",
+    "permintaan": {
+      "method": "PATCH",
+      "path": "/books/00000000-0000-4000-8000-000000000000",
+      "body": {
+        "title": "X"
+      }
+    },
+    "status": 404,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Book not found",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "POST /members",
+    "kasus": "sukses, email huruf besar",
+    "permintaan": {
+      "method": "POST",
+      "path": "/members",
+      "body": {
+        "name": "Anggota 1",
+        "email": "Anggota1@Contoh.TEST",
+        "phone": "0800000001",
+        "membershipType": "student"
+      }
+    },
+    "status": 201,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "<id-4>",
+        "createdAt": "<waktu>",
+        "updatedAt": "<waktu>",
+        "name": "Anggota 1",
+        "email": "anggota1@contoh.test",
+        "phone": "0800000001",
+        "membershipType": "student"
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "POST /members",
+    "kasus": "sukses",
+    "permintaan": {
+      "method": "POST",
+      "path": "/members",
+      "body": {
+        "name": "Anggota 2",
+        "email": "anggota2@contoh.test",
+        "phone": "0800000002",
+        "membershipType": "student"
+      }
+    },
+    "status": 201,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "<id-5>",
+        "createdAt": "<waktu>",
+        "updatedAt": "<waktu>",
+        "name": "Anggota 2",
+        "email": "anggota2@contoh.test",
+        "phone": "0800000002",
+        "membershipType": "student"
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "POST /members",
+    "kasus": "email duplikat",
+    "permintaan": {
+      "method": "POST",
+      "path": "/members",
+      "body": {
+        "name": "Anggota 1",
+        "email": "anggota1@contoh.test",
+        "phone": "0800000001",
+        "membershipType": "student"
+      }
+    },
+    "status": 409,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "A member with this email already exists",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "POST /members",
+    "kasus": "email diapit spasi",
+    "permintaan": {
+      "method": "POST",
+      "path": "/members",
+      "body": {
+        "name": "Anggota 3",
+        "email": " anggota3@contoh.test ",
+        "phone": "0800000003",
+        "membershipType": "student"
+      }
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Request validation failed",
+        "details": [
+          {
+            "field": "email",
+            "message": "Enter a valid email address"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "endpoint": "POST /members",
+    "kasus": "membershipType tidak dikenal",
+    "permintaan": {
+      "method": "POST",
+      "path": "/members",
+      "body": {
+        "name": "Anggota 3",
+        "email": "anggota3@contoh.test",
+        "phone": "0800000003",
+        "membershipType": "gold"
+      }
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Request validation failed",
+        "details": [
+          {
+            "field": "membershipType",
+            "message": "Membership type must be standard, premium, or student"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "endpoint": "GET /members",
+    "kasus": "sukses",
+    "permintaan": {
+      "method": "GET",
+      "path": "/members",
+      "body": null
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "items": [
+          {
+            "id": "<id-4>",
+            "createdAt": "<waktu>",
+            "updatedAt": "<waktu>",
+            "name": "Anggota 1",
+            "email": "anggota1@contoh.test",
+            "phone": "0800000001",
+            "membershipType": "student"
+          },
+          {
+            "id": "<id-5>",
+            "createdAt": "<waktu>",
+            "updatedAt": "<waktu>",
+            "name": "Anggota 2",
+            "email": "anggota2@contoh.test",
+            "phone": "0800000002",
+            "membershipType": "student"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 2,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "GET /members",
+    "kasus": "filter name (tidak didukung)",
+    "permintaan": {
+      "method": "GET",
+      "path": "/members?name=tidakada",
+      "body": null
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "items": [
+          {
+            "id": "<id-4>",
+            "createdAt": "<waktu>",
+            "updatedAt": "<waktu>",
+            "name": "Anggota 1",
+            "email": "anggota1@contoh.test",
+            "phone": "0800000001",
+            "membershipType": "student"
+          },
+          {
+            "id": "<id-5>",
+            "createdAt": "<waktu>",
+            "updatedAt": "<waktu>",
+            "name": "Anggota 2",
+            "email": "anggota2@contoh.test",
+            "phone": "0800000002",
+            "membershipType": "student"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 2,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "GET /members",
+    "kasus": "sortBy tidak dikenal",
+    "permintaan": {
+      "method": "GET",
+      "path": "/members?sortBy=phone",
+      "body": null
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Invalid query parameters",
+        "details": [
+          {
+            "field": "sortBy",
+            "message": "Must be one of: name, email, membershipType, createdAt"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "endpoint": "GET /members/:id",
+    "kasus": "sukses",
+    "permintaan": {
+      "method": "GET",
+      "path": "/members/<id-4>",
+      "body": null
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "<id-4>",
+        "createdAt": "<waktu>",
+        "updatedAt": "<waktu>",
+        "name": "Anggota 1",
+        "email": "anggota1@contoh.test",
+        "phone": "0800000001",
+        "membershipType": "student"
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "GET /members/:id",
+    "kasus": "id tidak ada",
+    "permintaan": {
+      "method": "GET",
+      "path": "/members/00000000-0000-4000-8000-000000000000",
+      "body": null
+    },
+    "status": 404,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Member not found",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "PATCH /members/:id",
+    "kasus": "sukses",
+    "permintaan": {
+      "method": "PATCH",
+      "path": "/members/<id-4>",
+      "body": {
+        "phone": "0811"
+      }
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "<id-4>",
+        "createdAt": "<waktu>",
+        "updatedAt": "<waktu>",
+        "name": "Anggota 1",
+        "email": "anggota1@contoh.test",
+        "phone": "0811",
+        "membershipType": "student"
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "PATCH /members/:id",
+    "kasus": "email milik anggota lain",
+    "permintaan": {
+      "method": "PATCH",
+      "path": "/members/<id-4>",
+      "body": {
+        "email": "anggota2@contoh.test"
+      }
+    },
+    "status": 409,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "A member with this email already exists",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "PATCH /members/:id",
+    "kasus": "body kosong {}",
+    "permintaan": {
+      "method": "PATCH",
+      "path": "/members/<id-4>",
+      "body": {}
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Request validation failed",
+        "details": [
+          {
+            "field": "body",
+            "message": "Provide at least one field to update"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "endpoint": "PATCH /members/:id",
+    "kasus": "id tidak ada",
+    "permintaan": {
+      "method": "PATCH",
+      "path": "/members/00000000-0000-4000-8000-000000000000",
+      "body": {
+        "phone": "1"
+      }
+    },
+    "status": 404,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Member not found",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "POST /loans",
+    "kasus": "sukses, menghabiskan stok buku 2",
+    "permintaan": {
+      "method": "POST",
+      "path": "/loans",
+      "body": {
+        "bookId": "<id-2>",
+        "memberId": "<id-4>"
+      }
+    },
+    "status": 201,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "<id-6>",
+        "createdAt": "<waktu>",
+        "updatedAt": "<waktu>",
+        "bookId": "<id-2>",
+        "memberId": "<id-4>",
+        "issuedAt": "<waktu>",
+        "dueAt": "<waktu>",
+        "returnedAt": null,
+        "status": "active",
+        "lateFee": null
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "POST /loans",
+    "kasus": "stok habis",
+    "permintaan": {
+      "method": "POST",
+      "path": "/loans",
+      "body": {
+        "bookId": "<id-2>",
+        "memberId": "<id-5>"
+      }
+    },
+    "status": 409,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "No copies of this book are available",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "POST /loans",
+    "kasus": "sukses, pinjaman ke-2",
+    "permintaan": {
+      "method": "POST",
+      "path": "/loans",
+      "body": {
+        "bookId": "<id-3>",
+        "memberId": "<id-4>"
+      }
+    },
+    "status": 201,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "<id-7>",
+        "createdAt": "<waktu>",
+        "updatedAt": "<waktu>",
+        "bookId": "<id-3>",
+        "memberId": "<id-4>",
+        "issuedAt": "<waktu>",
+        "dueAt": "<waktu>",
+        "returnedAt": null,
+        "status": "active",
+        "lateFee": null
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "POST /loans",
+    "kasus": "sukses, pinjaman ke-3, buku sama",
+    "permintaan": {
+      "method": "POST",
+      "path": "/loans",
+      "body": {
+        "bookId": "<id-3>",
+        "memberId": "<id-4>"
+      }
+    },
+    "status": 201,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "<id-8>",
+        "createdAt": "<waktu>",
+        "updatedAt": "<waktu>",
+        "bookId": "<id-3>",
+        "memberId": "<id-4>",
+        "issuedAt": "<waktu>",
+        "dueAt": "<waktu>",
+        "returnedAt": null,
+        "status": "active",
+        "lateFee": null
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "POST /loans",
+    "kasus": "pinjaman ke-4",
+    "permintaan": {
+      "method": "POST",
+      "path": "/loans",
+      "body": {
+        "bookId": "<id-3>",
+        "memberId": "<id-4>"
+      }
+    },
+    "status": 409,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "A member cannot have more than 3 active loans",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "POST /loans",
+    "kasus": "bookId bukan UUID",
+    "permintaan": {
+      "method": "POST",
+      "path": "/loans",
+      "body": {
+        "bookId": "abc",
+        "memberId": "<id-4>"
+      }
+    },
+    "status": 400,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Request validation failed",
+        "details": [
+          {
+            "field": "bookId",
+            "message": "Book ID must be a valid UUID"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "endpoint": "POST /loans",
+    "kasus": "buku tidak ada",
+    "permintaan": {
+      "method": "POST",
+      "path": "/loans",
+      "body": {
+        "bookId": "00000000-0000-4000-8000-000000000000",
+        "memberId": "<id-4>"
+      }
+    },
+    "status": 404,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Book not found",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "POST /loans",
+    "kasus": "anggota tidak ada",
+    "permintaan": {
+      "method": "POST",
+      "path": "/loans",
+      "body": {
+        "bookId": "<id-3>",
+        "memberId": "00000000-0000-4000-8000-000000000000"
+      }
+    },
+    "status": 404,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Member not found",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "PATCH /books/:id",
+    "kasus": "totalCopies di bawah jumlah dipinjam",
+    "permintaan": {
+      "method": "PATCH",
+      "path": "/books/<id-3>",
+      "body": {
+        "totalCopies": 1
+      }
+    },
+    "status": 409,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Total copies cannot be less than the number currently on loan",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "PATCH /books/:id",
+    "kasus": "totalCopies dinaikkan saat dipinjam",
+    "permintaan": {
+      "method": "PATCH",
+      "path": "/books/<id-3>",
+      "body": {
+        "totalCopies": 6
+      }
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "<id-3>",
+        "createdAt": "<waktu>",
+        "updatedAt": "<waktu>",
+        "title": "Buku 3",
+        "author": "Penulis 3",
+        "isbn": "9780000000003",
+        "category": "Fiksi",
+        "totalCopies": 6,
+        "availableCopies": 4
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "GET /loans",
+    "kasus": "sukses",
+    "permintaan": {
+      "method": "GET",
+      "path": "/loans",
+      "body": null
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "items": [
+          {
+            "id": "<id-6>",
+            "createdAt": "<waktu>",
+            "updatedAt": "<waktu>",
+            "bookId": "<id-2>",
+            "memberId": "<id-4>",
+            "issuedAt": "<waktu>",
+            "dueAt": "<waktu>",
+            "returnedAt": null,
+            "status": "active",
+            "lateFee": null
+          },
+          {
+            "id": "<id-7>",
+            "createdAt": "<waktu>",
+            "updatedAt": "<waktu>",
+            "bookId": "<id-3>",
+            "memberId": "<id-4>",
+            "issuedAt": "<waktu>",
+            "dueAt": "<waktu>",
+            "returnedAt": null,
+            "status": "active",
+            "lateFee": null
+          },
+          {
+            "id": "<id-8>",
+            "createdAt": "<waktu>",
+            "updatedAt": "<waktu>",
+            "bookId": "<id-3>",
+            "memberId": "<id-4>",
+            "issuedAt": "<waktu>",
+            "dueAt": "<waktu>",
+            "returnedAt": null,
+            "status": "active",
+            "lateFee": null
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 3,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "GET /loans",
+    "kasus": "overdue=true",
+    "permintaan": {
+      "method": "GET",
+      "path": "/loans?overdue=true",
+      "body": null
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "items": [
+          {
+            "id": "<id-6>",
+            "createdAt": "<waktu>",
+            "updatedAt": "<waktu>",
+            "bookId": "<id-2>",
+            "memberId": "<id-4>",
+            "issuedAt": "<waktu>",
+            "dueAt": "<waktu>",
+            "returnedAt": null,
+            "status": "active",
+            "lateFee": null
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 1,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "GET /loans",
+    "kasus": "status=returned, belum ada",
+    "permintaan": {
+      "method": "GET",
+      "path": "/loans?status=returned",
+      "body": null
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "items": [],
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 0,
+          "totalPages": 0
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "GET /loans",
+    "kasus": "status tidak dikenal",
+    "permintaan": {
+      "method": "GET",
+      "path": "/loans?status=ngawur",
+      "body": null
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "items": [],
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 0,
+          "totalPages": 0
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "POST /loans/:id/return",
+    "kasus": "terlambat 2,5 hari",
+    "permintaan": {
+      "method": "POST",
+      "path": "/loans/<id-6>/return",
+      "body": null
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "<id-6>",
+        "createdAt": "<waktu>",
+        "updatedAt": "<waktu>",
+        "bookId": "<id-2>",
+        "memberId": "<id-4>",
+        "issuedAt": "<waktu>",
+        "dueAt": "<waktu>",
+        "returnedAt": "<waktu>",
+        "status": "returned",
+        "lateFee": 20,
+        "overdueDays": 2
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "POST /loans/:id/return",
+    "kasus": "tepat waktu",
+    "permintaan": {
+      "method": "POST",
+      "path": "/loans/<id-7>/return",
+      "body": null
+    },
+    "status": 200,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": true,
+      "data": {
+        "id": "<id-7>",
+        "createdAt": "<waktu>",
+        "updatedAt": "<waktu>",
+        "bookId": "<id-3>",
+        "memberId": "<id-4>",
+        "issuedAt": "<waktu>",
+        "dueAt": "<waktu>",
+        "returnedAt": "<waktu>",
+        "status": "returned",
+        "lateFee": 0,
+        "overdueDays": 0
+      },
+      "error": null
+    }
+  },
+  {
+    "endpoint": "POST /loans/:id/return",
+    "kasus": "dikembalikan dua kali",
+    "permintaan": {
+      "method": "POST",
+      "path": "/loans/<id-6>/return",
+      "body": null
+    },
+    "status": 409,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "This loan has already been returned",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "POST /loans/:id/return",
+    "kasus": "id tidak ada",
+    "permintaan": {
+      "method": "POST",
+      "path": "/loans/00000000-0000-4000-8000-000000000000/return",
+      "body": null
+    },
+    "status": 404,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Loan not found",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "DELETE /books/:id",
+    "kasus": "masih dipinjam",
+    "permintaan": {
+      "method": "DELETE",
+      "path": "/books/<id-3>",
+      "body": null
+    },
+    "status": 409,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "A book with active loans cannot be deleted",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "DELETE /books/:id",
+    "kasus": "sukses, punya riwayat pinjaman selesai",
+    "permintaan": {
+      "method": "DELETE",
+      "path": "/books/<id-2>",
+      "body": null
+    },
+    "status": 204,
+    "tipe": null,
+    "respons": ""
+  },
+  {
+    "endpoint": "DELETE /books/:id",
+    "kasus": "id tidak ada",
+    "permintaan": {
+      "method": "DELETE",
+      "path": "/books/<id-2>",
+      "body": null
+    },
+    "status": 404,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Book not found",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "DELETE /members/:id",
+    "kasus": "masih meminjam",
+    "permintaan": {
+      "method": "DELETE",
+      "path": "/members/<id-4>",
+      "body": null
+    },
+    "status": 409,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "A member with active loans cannot be deleted",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "DELETE /members/:id",
+    "kasus": "sukses",
+    "permintaan": {
+      "method": "DELETE",
+      "path": "/members/<id-5>",
+      "body": null
+    },
+    "status": 204,
+    "tipe": null,
+    "respons": ""
+  },
+  {
+    "endpoint": "DELETE /members/:id",
+    "kasus": "id tidak ada",
+    "permintaan": {
+      "method": "DELETE",
+      "path": "/members/<id-5>",
+      "body": null
+    },
+    "status": 404,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Member not found",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "(rute tidak terdaftar)",
+    "kasus": "GET satu pinjaman",
+    "permintaan": {
+      "method": "GET",
+      "path": "/loans/<id-7>",
+      "body": null
+    },
+    "status": 404,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Route GET /api/v1/loans/<id-7> not found",
+        "details": null
+      }
+    }
+  },
+  {
+    "endpoint": "(rute tidak terdaftar)",
+    "kasus": "PUT buku",
+    "permintaan": {
+      "method": "PUT",
+      "path": "/books/<id-1>",
+      "body": {
+        "title": "X"
+      }
+    },
+    "status": 404,
+    "tipe": "application/json; charset=utf-8",
+    "respons": {
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Route PUT /api/v1/books/<id-1> not found",
+        "details": null
+      }
+    }
+  }
+]

@@ -61,3 +61,25 @@
 Pesan berikutnya hanya berisi alamat noreply GitHub (tidak disalin ke log ini).
 
 **Keputusan mahasiswa:** commit memakai alamat noreply GitHub dan tidak di-push. Nama lengkap tidak disebutkan, jadi AI memakai username GitHub dari alamat itu sebagai nama penulis commit. Repo GitHub tujuan belum ditentukan.
+
+## 25 Desember 2026 - Tahap 3: Baseline
+
+**Alat dan model:** Claude Code (aplikasi desktop, tab Code), model Claude Opus 5.6.
+
+**Prompt mahasiswa (utuh):**
+
+> Kerjakan langkah 3, lalu berhenti: Baseline: jalankan 14 endpoint, simpan respons asli, commit lokal
+
+**Yang dikerjakan AI:**
+1. Menulis `bukti/tahap-3/rekam-baseline.mjs`, yang menjalankan server asli dan merekam 70 permintaan berurutan serta 5 putaran uji paralel.
+2. Menjalankannya 3 kali. Respons berurutan yang sudah dinormalkan (UUID dan waktu diganti penanda) identik di ketiganya.
+3. Menulis `docs/baseline.md`. `src/`, `data/`, dan `package.json` tidak berubah dari tag `kondisi-awal`.
+
+**Ringkasan keluaran AI:** 0 test, tidak ada OpenAPI, dan 8 perilaku tak terduga. Yang terberat adalah data hilang saat penulisan bersamaan.
+
+**Kesalahan atau asumsi keliru dari AI:**
+- Versi pertama skrip membocorkan path pribadi di `log-server.txt`. Ditemukan lewat pencarian teks sebelum commit, lalu diperbaiki.
+- Versi pertama skrip meninggalkan 4 berkas `.tmp` di `data/`. Git tidak menampilkannya karena masuk `.gitignore`. Isinya diperiksa (data uji), lalu dihapus, dan skrip kini membersihkannya sendiri.
+- Di Tahap 1, uji paralel hanya dijalankan sekali dan disimpulkan "hanya 1 buku tersimpan". Setelah diulang, hasilnya 1 atau 2 buku dan kadang muncul 500.
+
+**Keputusan mahasiswa:** meminta Tahap 3 dikerjakan lalu berhenti. Hasil baseline belum ditinjau.
