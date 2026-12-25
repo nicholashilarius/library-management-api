@@ -129,30 +129,36 @@ describe('POST /loans - validasi body', () => {
 });
 
 describe('GET /loans', () => {
-  // Pada 20 Januari: pinjaman 1 terlambat, pinjaman 2 belum jatuh tempo, pinjaman 3 sudah kembali.
+  // Pada 20 Januari: pinjaman 1 terlambat, pinjaman 2 dan 4 belum, pinjaman 3 sudah kembali. Pinjaman 4 jatuh tempo tepat saat itu.
   beforeEach(async () => {
     await seed({ loans: [
       makeLoan(1, { dueAt: '2026-01-19T23:59:59.000Z' }),
       makeLoan(2, { dueAt: '2026-01-20T00:00:01.000Z' }),
       makeReturnedLoan(3, { dueAt: '2026-01-01T00:00:00.000Z' }),
+      makeLoan(4, { dueAt: '2026-01-20T00:00:00.000Z' }),
     ] });
     freezeDate('2026-01-20T00:00:00.000Z');
   });
 
   test.each([
-    ['tanpa filter', '', [1, 2, 3]],
-    ['status=active', '?status=active', [1, 2]],
+    ['tanpa filter', '', [1, 2, 3, 4]],
+    ['status=active', '?status=active', [1, 2, 4]],
     ['status=returned', '?status=returned', [3]],
     ['overdue=true', '?overdue=true', [1]],
-    ['overdue=TRUE diabaikan (perilaku aktual)', '?overdue=TRUE', [1, 2, 3]],
+    ['overdue=TRUE diabaikan (perilaku aktual)', '?overdue=TRUE', [1, 2, 3, 4]],
     ['status tidak dikenal (perilaku aktual)', '?status=ngawur', []],
-    ['urut dueAt', '?sortBy=dueAt', [3, 1, 2]],
+    ['urut dueAt', '?sortBy=dueAt', [3, 1, 4, 2]],
   ])('menampilkan pinjaman yang tepat: %s', async (_name, query, numbers) => {
     const response = await send('get', `/loans${query}`);
 
     expect(response.status).toBe(200);
     expect(response.body.data.items.map((loan) => Number(loan.id.at(-1)))).toEqual(numbers);
     expect(response.body.data.pagination.total).toBe(numbers.length);
+  });
+
+  test('menolak sortBy yang tidak dikenal dan menyebut semua pilihannya', async () => {
+    await expectRejected(send('get', '/loans?sortBy=bookId'), 400, 'Invalid query parameters',
+      [{ field: 'sortBy', message: 'Must be one of: issuedAt, dueAt, returnedAt, status, lateFee, createdAt' }]);
   });
 
   test('menolak limit=0 dengan 400', async () => {

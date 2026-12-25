@@ -1,0 +1,28 @@
+Kontrol tanpa mutasi: 217 tes lulus
+Mutan: 19 | terdeteksi: 19 | lolos: 0 | skor: 100.0%
+
+src/utils/pagination.js: 18/18
+src/services/library-service.js: 1/1
+
+== LOLOS ==
+
+== TERDETEKSI ==
+src/utils/pagination.js:8 | dua pemeriksaan ditukar | if (!Number.isInteger(page) || page < 1) throw new AppError(400, 'Invalid query parameters <- paginateAndSort melaporkan page lebih dulu bila beberapa parameter salah
+src/utils/pagination.js:9 | dua pemeriksaan ditukar | if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new AppError(400, 'Invalid <- paginateAndSort melaporkan limit lebih dulu bila beberapa parameter salah
+src/utils/pagination.js:10 | dua pemeriksaan ditukar | if (!allowedSortFields.includes(sortBy)) throw new AppError(400, 'Invalid query parameters <- paginateAndSort melaporkan sortBy lebih dulu bila beberapa parameter salah
+src/utils/pagination.js:8 | properti dihapus | field: 'page',  <- paginateAndSort melaporkan page lebih dulu bila beberapa parameter salah
+src/utils/pagination.js:8 | properti dihapus | message: 'Must be a positive integer' <- GET /books menolak page=0 dengan 400
+src/utils/pagination.js:9 | properti dihapus | field: 'limit',  <- paginateAndSort melaporkan limit lebih dulu bila beberapa parameter salah
+src/utils/pagination.js:9 | properti dihapus | message: 'Must be an integer between 1 and 100' <- GET /books menolak limit=101 dengan 400
+src/utils/pagination.js:10 | properti dihapus | field: 'sortBy',  <- paginateAndSort melaporkan sortBy lebih dulu bila beberapa parameter salah
+src/utils/pagination.js:10 | properti dihapus | message: `Must be one of: ${allowedSortFields.join(', ')}` <- GET /books menolak sortBy=warna dengan 400
+src/utils/pagination.js:11 | properti dihapus | field: 'order',  <- GET /books menolak order=naik dengan 400
+src/utils/pagination.js:11 | properti dihapus | message: 'Must be asc or desc' <- GET /books menolak order=naik dengan 400
+src/utils/pagination.js:18 | properti dihapus | sensitivity: 'base' <- paginateAndSort mempertahankan urutan asal untuk teks yang hanya berbeda huruf besar
+src/utils/pagination.js:23 | properti dihapus | items: sorted.slice((page - 1) * limit, page * limit),  <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:24 | properti dihapus | pagination: { page, limit, total, totalPages: Math.ceil(total / limit) } <- (berkas gagal dimuat)
+src/utils/pagination.js:24 | properti dihapus | page,  <- paginateAndSort mengembalikan items kosong untuk halaman yang melewati akhir
+src/utils/pagination.js:24 | properti dihapus | limit,  <- paginateAndSort mengembalikan items kosong untuk halaman yang melewati akhir
+src/utils/pagination.js:24 | properti dihapus | total,  <- paginateAndSort mengembalikan items kosong untuk halaman yang melewati akhir
+src/utils/pagination.js:24 | properti dihapus | totalPages: Math.ceil(total / limit) <- paginateAndSort mengembalikan items kosong untuk halaman yang melewati akhir
+src/services/library-service.js:21 | dua pemeriksaan ditukar | if (changes.isbn && changes.isbn.toLowerCase() !== book.isbn.toLowerCase() && await booksR <- PATCH /books/:id memeriksa ISBN sebelum jumlah stok

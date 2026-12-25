@@ -1,0 +1,22 @@
+Kontrol tanpa mutasi: 217 tes lulus
+Mutan: 10 | terdeteksi: 10 | lolos: 0 | skor: 100.0%
+
+src/validation/schemas.js: 2/2
+src/utils/pagination.js: 5/5
+src/utils/validate.js: 1/1
+src/services/library-service.js: 1/1
+src/controllers/library-controller.js: 1/1
+
+== LOLOS ==
+
+== TERDETEKSI ==
+src/validation/schemas.js:8 | properti dihapus | totalCopies: z.number().int().min(1, 'Total copies must be at least 1'), <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/validation/schemas.js:15 | properti dihapus | membershipType: z.enum(['standard', 'premium', 'student'], 'Membership type must be standa <- POST /members menyimpan anggota dengan email huruf kecil
+src/utils/pagination.js:24 | properti dihapus | pagination: { page, limit, total, totalPages: Math.ceil(total / limit) }, <- paginateAndSort mengembalikan items kosong untuk halaman yang melewati akhir
+src/utils/pagination.js:24 | properti dihapus | page,  <- paginateAndSort mengembalikan items kosong untuk halaman yang melewati akhir
+src/utils/pagination.js:24 | properti dihapus | limit,  <- paginateAndSort mengembalikan items kosong untuk halaman yang melewati akhir
+src/utils/pagination.js:24 | properti dihapus | total,  <- paginateAndSort mengembalikan items kosong untuk halaman yang melewati akhir
+src/utils/pagination.js:24 | properti dihapus | totalPages: Math.ceil(total / limit) <- paginateAndSort mengembalikan items kosong untuk halaman yang melewati akhir
+src/utils/validate.js:8 | properti dihapus | message: issue.message, <- POST /books menolak judul berisi spasi saja dengan 400
+src/services/library-service.js:75 | properti dihapus | async listLoans(query) { let loans = await loansRepository.readAll(); if (query.status) lo <- GET /loans menampilkan pinjaman yang tepat: tanpa filter
+src/controllers/library-controller.js:19 | properti dihapus | listLoans: async (req, res) => ok(res, await libraryService.listLoans(req.query)), <- GET /loans menampilkan pinjaman yang tepat: tanpa filter

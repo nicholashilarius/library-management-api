@@ -1,0 +1,23 @@
+Kontrol tanpa mutasi: 217 tes lulus
+Mutan: 14 | terdeteksi: 14 | lolos: 0 | skor: 100.0%
+
+src/utils/pagination.js: 9/9
+src/services/library-service.js: 5/5
+
+== LOLOS ==
+
+== TERDETEKSI ==
+src/utils/pagination.js:11 | kondisi selalu benar | !['asc', 'desc'].includes(order) <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:11 | kondisi selalu salah | !['asc', 'desc'].includes(order) <- GET /books menolak order=naik dengan 400
+src/utils/pagination.js:11 | negasi dihapus | !['asc', 'desc'].includes(order) <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:11 | teks diganti | 'asc' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:11 | teks diganti | 'desc' <- paginateAndSort mengurutkan teks tanpa membedakan huruf besar
+src/utils/pagination.js:11 | angka 400 menjadi 401 | 400 <- GET /books menolak order=naik dengan 400
+src/utils/pagination.js:11 | teks diganti | 'Invalid query parameters' <- GET /books menolak order=naik dengan 400
+src/utils/pagination.js:11 | teks diganti | 'order' <- GET /books menolak order=naik dengan 400
+src/utils/pagination.js:11 | teks diganti | 'Must be asc or desc' <- GET /books menolak order=naik dengan 400
+src/services/library-service.js:24 | kondisi selalu benar | changes.totalCopies < borrowedCopies <- PATCH /books/:id totalCopies 8 dengan 2 buku dipinjam menghasilkan availableCopies 6
+src/services/library-service.js:24 | kondisi selalu salah | changes.totalCopies < borrowedCopies <- PATCH /books/:id menolak totalCopies di bawah jumlah yang dipinjam
+src/services/library-service.js:24 | < menjadi <= | changes.totalCopies < borrowedCopies <- PATCH /books/:id totalCopies 2 dengan 2 buku dipinjam menghasilkan availableCopies 0
+src/services/library-service.js:24 | angka 409 menjadi 410 | 409 <- PATCH /books/:id menolak totalCopies di bawah jumlah yang dipinjam
+src/services/library-service.js:24 | teks diganti | 'Total copies cannot be less than the number currently on loan' <- PATCH /books/:id menolak totalCopies di bawah jumlah yang dipinjam

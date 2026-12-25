@@ -1,0 +1,432 @@
+Kontrol tanpa mutasi: 187 tes lulus
+Mutan: 413 | terdeteksi: 377 | lolos: 36 | skor: 91.3%
+
+src/app.js: 12/14
+src/validation/schemas.js: 35/41
+src/utils/app-error.js: 3/3
+src/utils/async-handler.js: 1/1
+src/utils/pagination.js: 68/70
+src/utils/validate.js: 7/8
+src/services/library-service.js: 144/158
+src/routes/library-routes.js: 39/39
+src/middleware/error-handler.js: 24/28
+src/data/json-repository.js: 35/37
+src/data/repositories.js: 0/5
+src/controllers/library-controller.js: 9/9
+
+== LOLOS ==
+src/app.js:7 | pernyataan dihapus | app.disable('x-powered-by');
+src/app.js:7 | teks diganti | 'x-powered-by'
+src/validation/schemas.js:5 | teks diganti | 'Author'
+src/validation/schemas.js:7 | teks diganti | 'Category'
+src/validation/schemas.js:13 | .trim() dihapus | z.email('Enter a valid email address').trim()
+src/validation/schemas.js:14 | teks diganti | 'Phone'
+src/validation/schemas.js:15 | teks diganti | 'standard'
+src/validation/schemas.js:15 | teks diganti | 'premium'
+src/utils/pagination.js:15 | teks diganti | ''
+src/utils/pagination.js:16 | && menjadi || | typeof left === 'number' && typeof right === 'number'
+src/utils/validate.js:7 | teks diganti | '.'
+src/services/library-service.js:16 | .toLowerCase() dihapus | book.isbn.toLowerCase()
+src/services/library-service.js:21 | .toLowerCase() dihapus | changes.isbn.toLowerCase()
+src/services/library-service.js:21 | .toLowerCase() dihapus | book.isbn.toLowerCase()
+src/services/library-service.js:21 | === menjadi !== | item.isbn.toLowerCase() === changes.isbn.toLowerCase()
+src/services/library-service.js:21 | .toLowerCase() dihapus | item.isbn.toLowerCase()
+src/services/library-service.js:21 | .toLowerCase() dihapus | changes.isbn.toLowerCase()
+src/services/library-service.js:37 | .toLowerCase() dihapus | member.email.toLowerCase()
+src/services/library-service.js:37 | .toLowerCase() dihapus | input.email.toLowerCase()
+src/services/library-service.js:42 | === menjadi !== | item.email === changes.email
+src/services/library-service.js:80 | < menjadi <= | new Date(loan.dueAt).getTime() < now
+src/services/library-service.js:82 | teks diganti | 'issuedAt'
+src/services/library-service.js:82 | teks diganti | 'returnedAt'
+src/services/library-service.js:82 | teks diganti | 'status'
+src/services/library-service.js:82 | teks diganti | 'lateFee'
+src/middleware/error-handler.js:4 | false menjadi true | false
+src/middleware/error-handler.js:9 | && menjadi || | error instanceof SyntaxError && error.status === 400 && 'body' in error
+src/middleware/error-handler.js:9 | && menjadi || | error instanceof SyntaxError && error.status === 400
+src/middleware/error-handler.js:12 | kondisi selalu benar | status === 500
+src/data/json-repository.js:18 | teks diganti | 'Expected a JSON array'
+src/data/json-repository.js:30 | angka 2 menjadi 3 | 2
+src/data/repositories.js:5 | teks diganti | '../..'
+src/data/repositories.js:6 | teks diganti | 'data'
+src/data/repositories.js:7 | teks diganti | 'books.json'
+src/data/repositories.js:8 | teks diganti | 'members.json'
+src/data/repositories.js:9 | teks diganti | 'loans.json'
+
+== TERDETEKSI ==
+src/app.js:8 | pernyataan dihapus | app.use(express.json({ limit: '100kb' })); <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/app.js:8 | teks diganti | '100kb' <- (berkas gagal dimuat)
+src/app.js:9 | pernyataan dihapus | app.get('/api/v1/health', (req, res) => res.json({ success: true, data: { status: 'ok' },  <- Rute di luar kontrak GET /health menjawab status ok
+src/app.js:9 | teks diganti | '/api/v1/health' <- Rute di luar kontrak GET /health menjawab status ok
+src/app.js:9 | true menjadi false | true <- Rute di luar kontrak GET /health menjawab status ok
+src/app.js:9 | teks diganti | 'ok' <- Rute di luar kontrak GET /health menjawab status ok
+src/app.js:10 | pernyataan dihapus | app.use('/api/v1', router); <- GET /books mengembalikan daftar kosong dengan paginasi bawaan
+src/app.js:10 | teks diganti | '/api/v1' <- GET /books mengembalikan daftar kosong dengan paginasi bawaan
+src/app.js:11 | pernyataan dihapus | app.use('/api-docs', swaggerDocs); <- Rute di luar kontrak /api-docs menampilkan Swagger UI beserta spesifikasinya
+src/app.js:11 | teks diganti | '/api-docs' <- Rute di luar kontrak /api-docs menampilkan Swagger UI beserta spesifikasinya
+src/app.js:12 | pernyataan dihapus | app.use(notFoundHandler); <- Rute di luar kontrak rute yang tidak terdaftar dijawab 404 dalam format JSON
+src/app.js:13 | pernyataan dihapus | app.use(errorHandler); <- GET /books menolak page=0 dengan 400
+src/validation/schemas.js:3 | .min() dihapus | z.string().trim().min(1, `${label} is required`) <- POST /books menolak judul berisi spasi saja dengan 400
+src/validation/schemas.js:3 | .trim() dihapus | z.string().trim() <- POST /books memangkas spasi di awal dan akhir teks
+src/validation/schemas.js:3 | angka 1 menjadi 2 | 1 <- PATCH /books/:id menjawab 404 bila buku tidak ada
+src/validation/schemas.js:4 | .strict() dihapus | z.object({ title: text('Title'), author: text('Author'), isbn: z.string().trim().min(10, ' <- POST /books menolak availableCopies yang dikirim klien
+src/validation/schemas.js:5 | teks diganti | 'Title' <- POST /books menolak judul berisi spasi saja dengan 400
+src/validation/schemas.js:6 | .max() dihapus | z.string().trim().min(10, 'ISBN must be at least 10 characters').max(17, 'ISBN must be at  <- POST /books menolak ISBN 18 karakter dengan 400
+src/validation/schemas.js:6 | .min() dihapus | z.string().trim().min(10, 'ISBN must be at least 10 characters') <- POST /books menolak ISBN 9 karakter dengan 400
+src/validation/schemas.js:6 | .trim() dihapus | z.string().trim() <- POST /books memangkas spasi di awal dan akhir teks
+src/validation/schemas.js:6 | angka 10 menjadi 11 | 10 <- POST /books menolak ISBN yang sudah dipakai tanpa membedakan huruf besar
+src/validation/schemas.js:6 | teks diganti | 'ISBN must be at least 10 characters' <- POST /books menolak ISBN 9 karakter dengan 400
+src/validation/schemas.js:6 | angka 17 menjadi 18 | 17 <- POST /books menolak ISBN 18 karakter dengan 400
+src/validation/schemas.js:6 | teks diganti | 'ISBN must be at most 17 characters' <- POST /books menolak ISBN 18 karakter dengan 400
+src/validation/schemas.js:8 | .min() dihapus | z.number().int().min(1, 'Total copies must be at least 1') <- POST /books menolak totalCopies 0 dengan 400
+src/validation/schemas.js:8 | .int() dihapus | z.number().int() <- POST /books menolak totalCopies pecahan dengan 400
+src/validation/schemas.js:8 | angka 1 menjadi 2 | 1 <- PATCH /books/:id menolak totalCopies di bawah jumlah yang dipinjam
+src/validation/schemas.js:8 | teks diganti | 'Total copies must be at least 1' <- POST /books menolak totalCopies 0 dengan 400
+src/validation/schemas.js:10 | .refine() dihapus | bookCreateSchema.partial().refine((value) => Object.keys(value).length > 0, 'Provide at le <- PATCH /books/:id menolak body kosong, bahkan untuk id yang tidak ada
+src/validation/schemas.js:10 | .partial() dihapus | bookCreateSchema.partial() <- PATCH /books/:id mengubah hanya field yang dikirim dan memperbarui updatedAt
+src/validation/schemas.js:10 | > menjadi >= | Object.keys(value).length > 0 <- PATCH /books/:id menolak body kosong, bahkan untuk id yang tidak ada
+src/validation/schemas.js:10 | angka 0 menjadi 1 | 0 <- PATCH /books/:id mengubah hanya field yang dikirim dan memperbarui updatedAt
+src/validation/schemas.js:10 | teks diganti | 'Provide at least one field to update' <- PATCH /books/:id menolak body kosong, bahkan untuk id yang tidak ada
+src/validation/schemas.js:11 | .strict() dihapus | z.object({ name: text('Name'), email: z.email('Enter a valid email address').trim().toLowe <- POST /members menolak field asing dengan 400
+src/validation/schemas.js:12 | teks diganti | 'Name' <- POST /members menolak nama kosong dengan 400
+src/validation/schemas.js:13 | .toLowerCase() dihapus | z.email('Enter a valid email address').trim().toLowerCase() <- POST /members menyimpan anggota dengan email huruf kecil
+src/validation/schemas.js:13 | teks diganti | 'Enter a valid email address' <- POST /members menolak email tidak sah dengan 400
+src/validation/schemas.js:15 | teks diganti | 'student' <- POST /members menyimpan anggota dengan email huruf kecil
+src/validation/schemas.js:15 | teks diganti | 'Membership type must be standard, premium, or student' <- POST /members menolak membershipType tidak dikenal dengan 400
+src/validation/schemas.js:17 | .refine() dihapus | memberCreateSchema.partial().refine((value) => Object.keys(value).length > 0, 'Provide at  <- PATCH /members/:id menolak body kosong
+src/validation/schemas.js:17 | .partial() dihapus | memberCreateSchema.partial() <- PATCH /members/:id mengubah hanya field yang dikirim
+src/validation/schemas.js:17 | > menjadi >= | Object.keys(value).length > 0 <- PATCH /members/:id menolak body kosong
+src/validation/schemas.js:17 | angka 0 menjadi 1 | 0 <- PATCH /members/:id mengubah hanya field yang dikirim
+src/validation/schemas.js:17 | teks diganti | 'Provide at least one field to update' <- PATCH /members/:id menolak body kosong
+src/validation/schemas.js:18 | .strict() dihapus | z.object({ bookId: z.uuid('Book ID must be a valid UUID'), memberId: z.uuid('Member ID mus <- POST /loans - validasi body menjawab 400: field tidak dikenal
+src/validation/schemas.js:18 | teks diganti | 'Book ID must be a valid UUID' <- POST /loans - validasi body menjawab 400: bookId tidak ada
+src/validation/schemas.js:18 | teks diganti | 'Member ID must be a valid UUID' <- POST /loans - validasi body menjawab 400: memberId bukan UUID
+src/utils/app-error.js:3 | pernyataan dihapus | super(message); <- paginateAndSort menolak {"page":"1.5"}
+src/utils/app-error.js:4 | pernyataan dihapus | this.status = status; <- paginateAndSort menolak {"page":"1.5"}
+src/utils/app-error.js:5 | pernyataan dihapus | this.details = details; <- paginateAndSort menolak {"page":"1.5"}
+src/utils/async-handler.js:2 | pernyataan dihapus | Promise.resolve(handler(req, res, next)).catch(next); <- (melewati batas waktu)
+src/utils/pagination.js:4 | ?? menjadi && | query.page ?? 1 <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:4 | angka 1 menjadi 2 | 1 <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:5 | ?? menjadi && | query.limit ?? 10 <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:5 | angka 10 menjadi 11 | 10 <- GET /books mengembalikan daftar kosong dengan paginasi bawaan
+src/utils/pagination.js:6 | ?? menjadi && | query.sortBy ?? 'createdAt' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:6 | teks diganti | 'createdAt' <- GET /loans menampilkan pinjaman yang tepat: tanpa filter
+src/utils/pagination.js:7 | .toLowerCase() dihapus | (query.order ?? 'asc').toLowerCase() <- paginateAndSort mengurutkan teks tanpa membedakan huruf besar
+src/utils/pagination.js:7 | ?? menjadi && | query.order ?? 'asc' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:7 | teks diganti | 'asc' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:8 | kondisi selalu benar | !Number.isInteger(page) || page < 1 <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:8 | kondisi selalu salah | !Number.isInteger(page) || page < 1 <- paginateAndSort menolak {"page":"1.5"}
+src/utils/pagination.js:8 | || menjadi && | !Number.isInteger(page) || page < 1 <- paginateAndSort menolak {"page":"1.5"}
+src/utils/pagination.js:8 | negasi dihapus | !Number.isInteger(page) <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:8 | < menjadi <= | page < 1 <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:8 | angka 1 menjadi 2 | 1 <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:8 | angka 400 menjadi 401 | 400 <- paginateAndSort menolak {"page":"1.5"}
+src/utils/pagination.js:8 | teks diganti | 'Invalid query parameters' <- GET /books menolak page=0 dengan 400
+src/utils/pagination.js:8 | teks diganti | 'page' <- paginateAndSort menolak {"page":"1.5"}
+src/utils/pagination.js:8 | teks diganti | 'Must be a positive integer' <- GET /books menolak page=0 dengan 400
+src/utils/pagination.js:9 | kondisi selalu benar | !Number.isInteger(limit) || limit < 1 || limit > 100 <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:9 | kondisi selalu salah | !Number.isInteger(limit) || limit < 1 || limit > 100 <- paginateAndSort menolak {"limit":"0"}
+src/utils/pagination.js:9 | || menjadi && | !Number.isInteger(limit) || limit < 1 || limit > 100 <- paginateAndSort menolak {"limit":"0"}
+src/utils/pagination.js:9 | || menjadi && | !Number.isInteger(limit) || limit < 1 <- paginateAndSort menolak {"limit":"0"}
+src/utils/pagination.js:9 | negasi dihapus | !Number.isInteger(limit) <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:9 | < menjadi <= | limit < 1 <- paginateAndSort menerima limit di batas: 1
+src/utils/pagination.js:9 | angka 1 menjadi 2 | 1 <- paginateAndSort menerima limit di batas: 1
+src/utils/pagination.js:9 | > menjadi >= | limit > 100 <- paginateAndSort menerima limit di batas: 100
+src/utils/pagination.js:9 | angka 100 menjadi 101 | 100 <- GET /books menolak limit=101 dengan 400
+src/utils/pagination.js:9 | angka 400 menjadi 401 | 400 <- paginateAndSort menolak {"limit":"0"}
+src/utils/pagination.js:9 | teks diganti | 'Invalid query parameters' <- GET /books menolak limit=101 dengan 400
+src/utils/pagination.js:9 | teks diganti | 'limit' <- paginateAndSort menolak {"limit":"0"}
+src/utils/pagination.js:9 | teks diganti | 'Must be an integer between 1 and 100' <- GET /books menolak limit=101 dengan 400
+src/utils/pagination.js:10 | kondisi selalu benar | !allowedSortFields.includes(sortBy) <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:10 | kondisi selalu salah | !allowedSortFields.includes(sortBy) <- GET /books menolak sortBy=warna dengan 400
+src/utils/pagination.js:10 | negasi dihapus | !allowedSortFields.includes(sortBy) <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:10 | angka 400 menjadi 401 | 400 <- GET /members menolak sortBy=phone dengan 400
+src/utils/pagination.js:10 | teks diganti | 'Invalid query parameters' <- GET /books menolak sortBy=warna dengan 400
+src/utils/pagination.js:10 | teks diganti | 'sortBy' <- GET /books menolak sortBy=warna dengan 400
+src/utils/pagination.js:10 | teks diganti | ', ' <- GET /books menolak sortBy=warna dengan 400
+src/utils/pagination.js:11 | kondisi selalu benar | !['asc', 'desc'].includes(order) <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:11 | kondisi selalu salah | !['asc', 'desc'].includes(order) <- GET /books menolak order=naik dengan 400
+src/utils/pagination.js:11 | negasi dihapus | !['asc', 'desc'].includes(order) <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:11 | teks diganti | 'asc' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:11 | teks diganti | 'desc' <- paginateAndSort mengurutkan teks tanpa membedakan huruf besar
+src/utils/pagination.js:11 | angka 400 menjadi 401 | 400 <- GET /books menolak order=naik dengan 400
+src/utils/pagination.js:11 | teks diganti | 'Invalid query parameters' <- GET /books menolak order=naik dengan 400
+src/utils/pagination.js:11 | teks diganti | 'order' <- GET /books menolak order=naik dengan 400
+src/utils/pagination.js:11 | teks diganti | 'Must be asc or desc' <- GET /books menolak order=naik dengan 400
+src/utils/pagination.js:14 | ?? menjadi && | a[sortBy] ?? '' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:14 | teks diganti | '' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:15 | ?? menjadi && | b[sortBy] ?? '' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:16 | ternary selalu benar | typeof left === 'number' && typeof right === 'number' <- paginateAndSort mengurutkan teks tanpa membedakan huruf besar
+src/utils/pagination.js:16 | ternary selalu salah | typeof left === 'number' && typeof right === 'number' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:16 | === menjadi !== | typeof left === 'number' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:16 | teks diganti | 'number' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:16 | === menjadi !== | typeof right === 'number' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:16 | teks diganti | 'number' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:17 | - menjadi + | left - right <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:18 | teks diganti | 'base' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:19 | ternary selalu benar | order === 'asc' <- paginateAndSort mengurutkan teks tanpa membedakan huruf besar
+src/utils/pagination.js:19 | ternary selalu salah | order === 'asc' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:19 | === menjadi !== | order === 'asc' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:19 | teks diganti | 'asc' <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:23 | * menjadi / | (page - 1) * limit <- paginateAndSort mengembalikan items kosong untuk halaman yang melewati akhir
+src/utils/pagination.js:23 | - menjadi + | page - 1 <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:23 | angka 1 menjadi 2 | 1 <- GET /books membagi hasil per halaman
+src/utils/pagination.js:23 | * menjadi / | page * limit <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:24 | / menjadi * | total / limit <- paginateAndSort mengembalikan items kosong untuk halaman yang melewati akhir
+src/utils/validate.js:3 | teks diganti | 'body' <- POST /books menolak availableCopies yang dikirim klien
+src/utils/validate.js:5 | kondisi selalu benar | !result.success <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/utils/validate.js:5 | kondisi selalu salah | !result.success <- POST /books menolak judul berisi spasi saja dengan 400
+src/utils/validate.js:5 | negasi dihapus | !result.success <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/utils/validate.js:7 | || menjadi && | issue.path.join('.') || source <- POST /books menolak judul berisi spasi saja dengan 400
+src/utils/validate.js:10 | angka 400 menjadi 401 | 400 <- POST /books menolak judul berisi spasi saja dengan 400
+src/utils/validate.js:10 | teks diganti | 'Request validation failed' <- POST /books menolak judul berisi spasi saja dengan 400
+src/services/library-service.js:5 | teks diganti | 'active' <- DELETE /books/:id menolak bila buku masih dipinjam
+src/services/library-service.js:6 | .toLocaleLowerCase() dihapus | String(value).toLocaleLowerCase() <- GET /books menyaring title sebagai potongan teks tanpa membedakan huruf besar
+src/services/library-service.js:6 | .toLocaleLowerCase() dihapus | term.toLocaleLowerCase() <- GET /books menyaring title sebagai potongan teks tanpa membedakan huruf besar
+src/services/library-service.js:11 | teks diganti | 'title' <- GET /books menyaring title sebagai potongan teks tanpa membedakan huruf besar
+src/services/library-service.js:11 | teks diganti | 'author' <- GET /books menyaring author sebagai potongan teks tanpa membedakan huruf besar
+src/services/library-service.js:11 | teks diganti | 'category' <- GET /books menyaring category sebagai potongan teks tanpa membedakan huruf besar
+src/services/library-service.js:11 | kondisi selalu benar | query[field] <- GET /books menyaring title sebagai potongan teks tanpa membedakan huruf besar
+src/services/library-service.js:11 | kondisi selalu salah | query[field] <- GET /books menyaring title sebagai potongan teks tanpa membedakan huruf besar
+src/services/library-service.js:11 | pernyataan dihapus | books = books.filter((book) => contains(book[field], query[field])); <- GET /books menyaring title sebagai potongan teks tanpa membedakan huruf besar
+src/services/library-service.js:11 | .filter() dihapus | books.filter((book) => contains(book[field], query[field])) <- GET /books menyaring title sebagai potongan teks tanpa membedakan huruf besar
+src/services/library-service.js:12 | teks diganti | 'title' <- GET /books mengurutkan menurut title asc
+src/services/library-service.js:12 | teks diganti | 'author' <- GET /books menolak sortBy=warna dengan 400
+src/services/library-service.js:12 | teks diganti | 'category' <- GET /books menolak sortBy=warna dengan 400
+src/services/library-service.js:12 | teks diganti | 'isbn' <- GET /books menolak sortBy=warna dengan 400
+src/services/library-service.js:12 | teks diganti | 'totalCopies' <- GET /books mengurutkan menurut totalCopies asc
+src/services/library-service.js:12 | teks diganti | 'availableCopies' <- GET /books menolak sortBy=warna dengan 400
+src/services/library-service.js:12 | teks diganti | 'createdAt' <- GET /books mengembalikan daftar kosong dengan paginasi bawaan
+src/services/library-service.js:14 | kondisi selalu benar | !book <- GET /books/:id mengembalikan buku yang diminta
+src/services/library-service.js:14 | kondisi selalu salah | !book <- GET /books/:id menjawab 404 untuk id yang tidak ada
+src/services/library-service.js:14 | negasi dihapus | !book <- GET /books/:id mengembalikan buku yang diminta
+src/services/library-service.js:14 | angka 404 menjadi 405 | 404 <- GET /books/:id menjawab 404 untuk id yang tidak ada
+src/services/library-service.js:14 | teks diganti | 'Book not found' <- GET /books/:id menjawab 404 untuk id yang tidak ada
+src/services/library-service.js:16 | kondisi selalu benar | await booksRepository.findOne((book) => book.isbn.toLowerCase() === input.isbn.toLowerCase <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/services/library-service.js:16 | kondisi selalu salah | await booksRepository.findOne((book) => book.isbn.toLowerCase() === input.isbn.toLowerCase <- POST /books menolak ISBN yang sudah dipakai tanpa membedakan huruf besar
+src/services/library-service.js:16 | === menjadi !== | book.isbn.toLowerCase() === input.isbn.toLowerCase() <- POST /books menolak ISBN yang sudah dipakai tanpa membedakan huruf besar
+src/services/library-service.js:16 | .toLowerCase() dihapus | input.isbn.toLowerCase() <- POST /books menolak ISBN yang sudah dipakai tanpa membedakan huruf besar
+src/services/library-service.js:16 | angka 409 menjadi 410 | 409 <- POST /books menolak ISBN yang sudah dipakai tanpa membedakan huruf besar
+src/services/library-service.js:16 | teks diganti | 'A book with this ISBN already exists' <- POST /books menolak ISBN yang sudah dipakai tanpa membedakan huruf besar
+src/services/library-service.js:21 | kondisi selalu benar | changes.isbn && changes.isbn.toLowerCase() !== book.isbn.toLowerCase() && await booksRepos <- PATCH /books/:id mengubah hanya field yang dikirim dan memperbarui updatedAt
+src/services/library-service.js:21 | kondisi selalu salah | changes.isbn && changes.isbn.toLowerCase() !== book.isbn.toLowerCase() && await booksRepos <- PATCH /books/:id menolak ISBN milik buku lain, tetapi menerima ISBN sendiri
+src/services/library-service.js:21 | && menjadi || | changes.isbn && changes.isbn.toLowerCase() !== book.isbn.toLowerCase() && await booksRepos <- PATCH /books/:id mengubah hanya field yang dikirim dan memperbarui updatedAt
+src/services/library-service.js:21 | && menjadi || | changes.isbn && changes.isbn.toLowerCase() !== book.isbn.toLowerCase() <- PATCH /books/:id mengubah hanya field yang dikirim dan memperbarui updatedAt
+src/services/library-service.js:21 | !== menjadi === | changes.isbn.toLowerCase() !== book.isbn.toLowerCase() <- PATCH /books/:id menolak ISBN milik buku lain, tetapi menerima ISBN sendiri
+src/services/library-service.js:21 | angka 409 menjadi 410 | 409 <- PATCH /books/:id menolak ISBN milik buku lain, tetapi menerima ISBN sendiri
+src/services/library-service.js:21 | teks diganti | 'A book with this ISBN already exists' <- PATCH /books/:id menolak ISBN milik buku lain, tetapi menerima ISBN sendiri
+src/services/library-service.js:22 | kondisi selalu benar | changes.totalCopies !== undefined <- PATCH /books/:id mengubah hanya field yang dikirim dan memperbarui updatedAt
+src/services/library-service.js:22 | kondisi selalu salah | changes.totalCopies !== undefined <- PATCH /books/:id totalCopies 8 dengan 2 buku dipinjam menghasilkan availableCopies 6
+src/services/library-service.js:22 | !== menjadi === | changes.totalCopies !== undefined <- PATCH /books/:id mengubah hanya field yang dikirim dan memperbarui updatedAt
+src/services/library-service.js:23 | - menjadi + | book.totalCopies - book.availableCopies <- PATCH /books/:id totalCopies 8 dengan 2 buku dipinjam menghasilkan availableCopies 6
+src/services/library-service.js:24 | kondisi selalu benar | changes.totalCopies < borrowedCopies <- PATCH /books/:id totalCopies 8 dengan 2 buku dipinjam menghasilkan availableCopies 6
+src/services/library-service.js:24 | kondisi selalu salah | changes.totalCopies < borrowedCopies <- PATCH /books/:id menolak totalCopies di bawah jumlah yang dipinjam
+src/services/library-service.js:24 | < menjadi <= | changes.totalCopies < borrowedCopies <- PATCH /books/:id totalCopies 2 dengan 2 buku dipinjam menghasilkan availableCopies 0
+src/services/library-service.js:24 | angka 409 menjadi 410 | 409 <- PATCH /books/:id menolak totalCopies di bawah jumlah yang dipinjam
+src/services/library-service.js:24 | teks diganti | 'Total copies cannot be less than the number currently on loan' <- PATCH /books/:id menolak totalCopies di bawah jumlah yang dipinjam
+src/services/library-service.js:25 | pernyataan dihapus | changes.availableCopies = changes.totalCopies - borrowedCopies; <- PATCH /books/:id totalCopies 8 dengan 2 buku dipinjam menghasilkan availableCopies 6
+src/services/library-service.js:25 | - menjadi + | changes.totalCopies - borrowedCopies <- PATCH /books/:id totalCopies 8 dengan 2 buku dipinjam menghasilkan availableCopies 6
+src/services/library-service.js:30 | pernyataan dihapus | await this.getBook(id); <- DELETE /books/:id menjawab 404 bila buku tidak ada
+src/services/library-service.js:31 | kondisi selalu benar | await loansRepository.findOne((loan) => loan.bookId === id && loan.status === ACTIVE) <- DELETE /books/:id menghapus hanya buku yang diminta dan menjawab 204 tanpa isi
+src/services/library-service.js:31 | kondisi selalu salah | await loansRepository.findOne((loan) => loan.bookId === id && loan.status === ACTIVE) <- DELETE /books/:id menolak bila buku masih dipinjam
+src/services/library-service.js:31 | && menjadi || | loan.bookId === id && loan.status === ACTIVE <- DELETE /books/:id mengizinkan bila pinjamannya sudah kembali atau milik buku lain
+src/services/library-service.js:31 | === menjadi !== | loan.bookId === id <- DELETE /books/:id menolak bila buku masih dipinjam
+src/services/library-service.js:31 | === menjadi !== | loan.status === ACTIVE <- DELETE /books/:id menolak bila buku masih dipinjam
+src/services/library-service.js:31 | angka 409 menjadi 410 | 409 <- DELETE /books/:id menolak bila buku masih dipinjam
+src/services/library-service.js:31 | teks diganti | 'A book with active loans cannot be deleted' <- DELETE /books/:id menolak bila buku masih dipinjam
+src/services/library-service.js:32 | pernyataan dihapus | await booksRepository.delete(id); <- DELETE /books/:id menghapus hanya buku yang diminta dan menjawab 204 tanpa isi
+src/services/library-service.js:34 | teks diganti | 'name' <- GET /members mengurutkan dan membagi hasil per halaman
+src/services/library-service.js:34 | teks diganti | 'email' <- GET /members menolak sortBy=phone dengan 400
+src/services/library-service.js:34 | teks diganti | 'membershipType' <- GET /members menolak sortBy=phone dengan 400
+src/services/library-service.js:34 | teks diganti | 'createdAt' <- GET /members mengabaikan filter name (perilaku aktual)
+src/services/library-service.js:35 | kondisi selalu benar | !member <- GET /members/:id mengembalikan anggota yang diminta
+src/services/library-service.js:35 | kondisi selalu salah | !member <- GET /members/:id menjawab 404 bila anggota tidak ada
+src/services/library-service.js:35 | negasi dihapus | !member <- GET /members/:id mengembalikan anggota yang diminta
+src/services/library-service.js:35 | angka 404 menjadi 405 | 404 <- GET /members/:id menjawab 404 bila anggota tidak ada
+src/services/library-service.js:35 | teks diganti | 'Member not found' <- GET /members/:id menjawab 404 bila anggota tidak ada
+src/services/library-service.js:37 | kondisi selalu benar | await membersRepository.findOne((member) => member.email.toLowerCase() === input.email.toL <- POST /members menyimpan anggota dengan email huruf kecil
+src/services/library-service.js:37 | kondisi selalu salah | await membersRepository.findOne((member) => member.email.toLowerCase() === input.email.toL <- POST /members menolak email yang sudah dipakai tanpa membedakan huruf besar
+src/services/library-service.js:37 | === menjadi !== | member.email.toLowerCase() === input.email.toLowerCase() <- POST /members menolak email yang sudah dipakai tanpa membedakan huruf besar
+src/services/library-service.js:37 | angka 409 menjadi 410 | 409 <- POST /members menolak email yang sudah dipakai tanpa membedakan huruf besar
+src/services/library-service.js:37 | teks diganti | 'A member with this email already exists' <- POST /members menolak email yang sudah dipakai tanpa membedakan huruf besar
+src/services/library-service.js:42 | kondisi selalu benar | changes.email && changes.email !== member.email && await membersRepository.findOne((item)  <- PATCH /members/:id mengubah hanya field yang dikirim
+src/services/library-service.js:42 | kondisi selalu salah | changes.email && changes.email !== member.email && await membersRepository.findOne((item)  <- PATCH /members/:id menolak email milik anggota lain, tetapi menerima email sendiri
+src/services/library-service.js:42 | && menjadi || | changes.email && changes.email !== member.email && await membersRepository.findOne((item)  <- PATCH /members/:id menolak email milik anggota lain, tetapi menerima email sendiri
+src/services/library-service.js:42 | && menjadi || | changes.email && changes.email !== member.email <- PATCH /members/:id menolak email milik anggota lain, tetapi menerima email sendiri
+src/services/library-service.js:42 | !== menjadi === | changes.email !== member.email <- PATCH /members/:id menolak email milik anggota lain, tetapi menerima email sendiri
+src/services/library-service.js:42 | angka 409 menjadi 410 | 409 <- PATCH /members/:id menolak email milik anggota lain, tetapi menerima email sendiri
+src/services/library-service.js:42 | teks diganti | 'A member with this email already exists' <- PATCH /members/:id menolak email milik anggota lain, tetapi menerima email sendiri
+src/services/library-service.js:46 | pernyataan dihapus | await this.getMember(id); <- DELETE /members/:id menjawab 404 bila anggota tidak ada
+src/services/library-service.js:47 | kondisi selalu benar | await loansRepository.findOne((loan) => loan.memberId === id && loan.status === ACTIVE) <- DELETE /members/:id menghapus hanya anggota yang diminta dan menjawab 204 tanpa isi
+src/services/library-service.js:47 | kondisi selalu salah | await loansRepository.findOne((loan) => loan.memberId === id && loan.status === ACTIVE) <- DELETE /members/:id menolak bila anggota masih meminjam
+src/services/library-service.js:47 | && menjadi || | loan.memberId === id && loan.status === ACTIVE <- DELETE /members/:id menghapus hanya anggota yang diminta dan menjawab 204 tanpa isi
+src/services/library-service.js:47 | === menjadi !== | loan.memberId === id <- DELETE /members/:id menghapus hanya anggota yang diminta dan menjawab 204 tanpa isi
+src/services/library-service.js:47 | === menjadi !== | loan.status === ACTIVE <- DELETE /members/:id menghapus hanya anggota yang diminta dan menjawab 204 tanpa isi
+src/services/library-service.js:47 | angka 409 menjadi 410 | 409 <- DELETE /members/:id menolak bila anggota masih meminjam
+src/services/library-service.js:47 | teks diganti | 'A member with active loans cannot be deleted' <- DELETE /members/:id menolak bila anggota masih meminjam
+src/services/library-service.js:48 | pernyataan dihapus | await membersRepository.delete(id); <- DELETE /members/:id menghapus hanya anggota yang diminta dan menjawab 204 tanpa isi
+src/services/library-service.js:52 | pernyataan dihapus | await this.getMember(memberId); <- POST /loans - data tidak ditemukan dan urutan pemeriksaan menjawab 404: anggota diperiksa sebelum stok
+src/services/library-service.js:53 | kondisi selalu benar | book.availableCopies < 1 <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/services/library-service.js:53 | kondisi selalu salah | book.availableCopies < 1 <- POST /loans - berhasil meminjamkan eksemplar terakhir, lalu menolak peminjam berikutnya
+src/services/library-service.js:53 | < menjadi <= | book.availableCopies < 1 <- POST /loans - berhasil meminjamkan eksemplar terakhir, lalu menolak peminjam berikutnya
+src/services/library-service.js:53 | angka 1 menjadi 2 | 1 <- POST /loans - berhasil meminjamkan eksemplar terakhir, lalu menolak peminjam berikutnya
+src/services/library-service.js:53 | angka 409 menjadi 410 | 409 <- POST /loans - berhasil meminjamkan eksemplar terakhir, lalu menolak peminjam berikutnya
+src/services/library-service.js:53 | teks diganti | 'No copies of this book are available' <- POST /loans - berhasil meminjamkan eksemplar terakhir, lalu menolak peminjam berikutnya
+src/services/library-service.js:54 | .filter() dihapus | (await loansRepository.readAll()).filter((loan) => loan.memberId === memberId && loan.stat <- POST /loans - batas 3 pinjaman aktif tidak menghitung pinjaman yang sudah kembali atau milik anggota lain
+src/services/library-service.js:54 | && menjadi || | loan.memberId === memberId && loan.status === ACTIVE <- POST /loans - batas 3 pinjaman aktif tidak menghitung pinjaman yang sudah kembali atau milik anggota lain
+src/services/library-service.js:54 | === menjadi !== | loan.memberId === memberId <- POST /loans - batas 3 pinjaman aktif menerima pinjaman ketiga dan menolak pinjaman keempat
+src/services/library-service.js:54 | === menjadi !== | loan.status === ACTIVE <- POST /loans - batas 3 pinjaman aktif menerima pinjaman ketiga dan menolak pinjaman keempat
+src/services/library-service.js:55 | kondisi selalu benar | activeLoans.length >= 3 <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/services/library-service.js:55 | kondisi selalu salah | activeLoans.length >= 3 <- POST /loans - batas 3 pinjaman aktif menerima pinjaman ketiga dan menolak pinjaman keempat
+src/services/library-service.js:55 | >= menjadi > | activeLoans.length >= 3 <- POST /loans - batas 3 pinjaman aktif menerima pinjaman ketiga dan menolak pinjaman keempat
+src/services/library-service.js:55 | angka 3 menjadi 4 | 3 <- POST /loans - batas 3 pinjaman aktif menerima pinjaman ketiga dan menolak pinjaman keempat
+src/services/library-service.js:55 | angka 409 menjadi 410 | 409 <- POST /loans - batas 3 pinjaman aktif menerima pinjaman ketiga dan menolak pinjaman keempat
+src/services/library-service.js:55 | teks diganti | 'A member cannot have more than 3 active loans' <- POST /loans - batas 3 pinjaman aktif menerima pinjaman ketiga dan menolak pinjaman keempat
+src/services/library-service.js:58 | pernyataan dihapus | dueAt.setDate(dueAt.getDate() + 14); <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/services/library-service.js:58 | + menjadi - | dueAt.getDate() + 14 <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/services/library-service.js:58 | angka 14 menjadi 15 | 14 <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/services/library-service.js:60 | pernyataan dihapus | await booksRepository.update(bookId, { availableCopies: book.availableCopies - 1 }); <- POST /loans - berhasil mengurangi availableCopies buku yang dipinjam sebanyak 1 tanpa mengubah data lain
+src/services/library-service.js:60 | - menjadi + | book.availableCopies - 1 <- POST /loans - berhasil mengurangi availableCopies buku yang dipinjam sebanyak 1 tanpa mengubah data lain
+src/services/library-service.js:60 | angka 1 menjadi 2 | 1 <- POST /loans - berhasil mengurangi availableCopies buku yang dipinjam sebanyak 1 tanpa mengubah data lain
+src/services/library-service.js:65 | kondisi selalu benar | !loan <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:65 | kondisi selalu salah | !loan <- POST /loans/:id/return menjawab 404 bila peminjaman tidak ada
+src/services/library-service.js:65 | negasi dihapus | !loan <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:65 | angka 404 menjadi 405 | 404 <- POST /loans/:id/return menjawab 404 bila peminjaman tidak ada
+src/services/library-service.js:65 | teks diganti | 'Loan not found' <- POST /loans/:id/return menjawab 404 bila peminjaman tidak ada
+src/services/library-service.js:66 | kondisi selalu benar | loan.status !== ACTIVE <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:66 | kondisi selalu salah | loan.status !== ACTIVE <- POST /loans/:id/return menolak pengembalian kedua tanpa menambah stok lagi
+src/services/library-service.js:66 | !== menjadi === | loan.status !== ACTIVE <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:66 | angka 409 menjadi 410 | 409 <- POST /loans/:id/return menolak pengembalian kedua tanpa menambah stok lagi
+src/services/library-service.js:66 | teks diganti | 'This loan has already been returned' <- POST /loans/:id/return menolak pengembalian kedua tanpa menambah stok lagi
+src/services/library-service.js:68 | .max() dihapus | Math.max(0, Math.floor((returnedAt - new Date(loan.dueAt)) / 86400000)) <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:68 | angka 0 menjadi 1 | 0 <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:68 | / menjadi * | (returnedAt - new Date(loan.dueAt)) / 86400000 <- POST /loans/:id/return menghitung denda per hari penuh: 1 milidetik sebelum genap sehari
+src/services/library-service.js:68 | - menjadi + | returnedAt - new Date(loan.dueAt) <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:68 | angka 86400000 menjadi 86400001 | 86400000 <- POST /loans/:id/return menghitung denda per hari penuh: tepat 1 hari
+src/services/library-service.js:69 | * menjadi / | overdueDays * 10 <- POST /loans/:id/return menghitung denda per hari penuh: tepat 1 hari
+src/services/library-service.js:69 | angka 10 menjadi 11 | 10 <- POST /loans/:id/return menghitung denda per hari penuh: tepat 1 hari
+src/services/library-service.js:71 | teks diganti | 'returned' <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:72 | pernyataan dihapus | await booksRepository.update(book.id, { availableCopies: book.availableCopies + 1 }); <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:72 | + menjadi - | book.availableCopies + 1 <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:72 | angka 1 menjadi 2 | 1 <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:77 | kondisi selalu benar | query.status <- GET /loans menampilkan pinjaman yang tepat: tanpa filter
+src/services/library-service.js:77 | kondisi selalu salah | query.status <- GET /loans menampilkan pinjaman yang tepat: status=active
+src/services/library-service.js:77 | pernyataan dihapus | loans = loans.filter((loan) => loan.status === query.status); <- GET /loans menampilkan pinjaman yang tepat: status=active
+src/services/library-service.js:77 | .filter() dihapus | loans.filter((loan) => loan.status === query.status) <- GET /loans menampilkan pinjaman yang tepat: status=active
+src/services/library-service.js:77 | === menjadi !== | loan.status === query.status <- GET /loans menampilkan pinjaman yang tepat: status=active
+src/services/library-service.js:78 | kondisi selalu benar | query.overdue === 'true' <- GET /loans menampilkan pinjaman yang tepat: tanpa filter
+src/services/library-service.js:78 | kondisi selalu salah | query.overdue === 'true' <- GET /loans menampilkan pinjaman yang tepat: overdue=true
+src/services/library-service.js:78 | === menjadi !== | query.overdue === 'true' <- GET /loans menampilkan pinjaman yang tepat: tanpa filter
+src/services/library-service.js:78 | teks diganti | 'true' <- GET /loans menampilkan pinjaman yang tepat: overdue=true
+src/services/library-service.js:80 | pernyataan dihapus | loans = loans.filter((loan) => loan.status === ACTIVE && new Date(loan.dueAt).getTime() <  <- GET /loans menampilkan pinjaman yang tepat: overdue=true
+src/services/library-service.js:80 | .filter() dihapus | loans.filter((loan) => loan.status === ACTIVE && new Date(loan.dueAt).getTime() < now) <- GET /loans menampilkan pinjaman yang tepat: overdue=true
+src/services/library-service.js:80 | && menjadi || | loan.status === ACTIVE && new Date(loan.dueAt).getTime() < now <- GET /loans menampilkan pinjaman yang tepat: overdue=true
+src/services/library-service.js:80 | === menjadi !== | loan.status === ACTIVE <- GET /loans menampilkan pinjaman yang tepat: overdue=true
+src/services/library-service.js:82 | teks diganti | 'dueAt' <- GET /loans menampilkan pinjaman yang tepat: urut dueAt
+src/services/library-service.js:82 | teks diganti | 'createdAt' <- GET /loans menampilkan pinjaman yang tepat: tanpa filter
+src/routes/library-routes.js:7 | pernyataan dihapus | route('get', '/books', controller.listBooks); <- GET /books mengembalikan daftar kosong dengan paginasi bawaan
+src/routes/library-routes.js:7 | teks diganti | 'get' <- (berkas gagal dimuat)
+src/routes/library-routes.js:7 | teks diganti | '/books' <- GET /books mengembalikan daftar kosong dengan paginasi bawaan
+src/routes/library-routes.js:8 | pernyataan dihapus | route('post', '/books', controller.createBook); <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/routes/library-routes.js:8 | teks diganti | 'post' <- (berkas gagal dimuat)
+src/routes/library-routes.js:8 | teks diganti | '/books' <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/routes/library-routes.js:9 | pernyataan dihapus | route('get', '/books/:id', controller.getBook); <- GET /books/:id mengembalikan buku yang diminta
+src/routes/library-routes.js:9 | teks diganti | 'get' <- (berkas gagal dimuat)
+src/routes/library-routes.js:9 | teks diganti | '/books/:id' <- GET /books/:id mengembalikan buku yang diminta
+src/routes/library-routes.js:10 | pernyataan dihapus | route('patch', '/books/:id', controller.updateBook); <- PATCH /books/:id mengubah hanya field yang dikirim dan memperbarui updatedAt
+src/routes/library-routes.js:10 | teks diganti | 'patch' <- (berkas gagal dimuat)
+src/routes/library-routes.js:10 | teks diganti | '/books/:id' <- PATCH /books/:id mengubah hanya field yang dikirim dan memperbarui updatedAt
+src/routes/library-routes.js:11 | pernyataan dihapus | route('delete', '/books/:id', controller.deleteBook); <- DELETE /books/:id menghapus hanya buku yang diminta dan menjawab 204 tanpa isi
+src/routes/library-routes.js:11 | teks diganti | 'delete' <- (berkas gagal dimuat)
+src/routes/library-routes.js:11 | teks diganti | '/books/:id' <- DELETE /books/:id menghapus hanya buku yang diminta dan menjawab 204 tanpa isi
+src/routes/library-routes.js:12 | pernyataan dihapus | route('get', '/members', controller.listMembers); <- GET /members mengurutkan dan membagi hasil per halaman
+src/routes/library-routes.js:12 | teks diganti | 'get' <- (berkas gagal dimuat)
+src/routes/library-routes.js:12 | teks diganti | '/members' <- GET /members mengurutkan dan membagi hasil per halaman
+src/routes/library-routes.js:13 | pernyataan dihapus | route('post', '/members', controller.createMember); <- POST /members menyimpan anggota dengan email huruf kecil
+src/routes/library-routes.js:13 | teks diganti | 'post' <- (berkas gagal dimuat)
+src/routes/library-routes.js:13 | teks diganti | '/members' <- POST /members menyimpan anggota dengan email huruf kecil
+src/routes/library-routes.js:14 | pernyataan dihapus | route('get', '/members/:id', controller.getMember); <- GET /members/:id mengembalikan anggota yang diminta
+src/routes/library-routes.js:14 | teks diganti | 'get' <- (berkas gagal dimuat)
+src/routes/library-routes.js:14 | teks diganti | '/members/:id' <- GET /members/:id mengembalikan anggota yang diminta
+src/routes/library-routes.js:15 | pernyataan dihapus | route('patch', '/members/:id', controller.updateMember); <- PATCH /members/:id mengubah hanya field yang dikirim
+src/routes/library-routes.js:15 | teks diganti | 'patch' <- (berkas gagal dimuat)
+src/routes/library-routes.js:15 | teks diganti | '/members/:id' <- PATCH /members/:id mengubah hanya field yang dikirim
+src/routes/library-routes.js:16 | pernyataan dihapus | route('delete', '/members/:id', controller.deleteMember); <- DELETE /members/:id menghapus hanya anggota yang diminta dan menjawab 204 tanpa isi
+src/routes/library-routes.js:16 | teks diganti | 'delete' <- (berkas gagal dimuat)
+src/routes/library-routes.js:16 | teks diganti | '/members/:id' <- DELETE /members/:id menghapus hanya anggota yang diminta dan menjawab 204 tanpa isi
+src/routes/library-routes.js:17 | pernyataan dihapus | route('get', '/loans', controller.listLoans); <- GET /loans menampilkan pinjaman yang tepat: tanpa filter
+src/routes/library-routes.js:17 | teks diganti | 'get' <- (berkas gagal dimuat)
+src/routes/library-routes.js:17 | teks diganti | '/loans' <- GET /loans menampilkan pinjaman yang tepat: tanpa filter
+src/routes/library-routes.js:18 | pernyataan dihapus | route('post', '/loans', controller.issueLoan); <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/routes/library-routes.js:18 | teks diganti | 'post' <- (berkas gagal dimuat)
+src/routes/library-routes.js:18 | teks diganti | '/loans' <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/routes/library-routes.js:19 | pernyataan dihapus | route('post', '/loans/:id/return', controller.returnLoan); <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/routes/library-routes.js:19 | teks diganti | 'post' <- (berkas gagal dimuat)
+src/routes/library-routes.js:19 | teks diganti | '/loans/:id/return' <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/middleware/error-handler.js:4 | pernyataan dihapus | res.status(404).json({ success: false, data: null, error: { message: `Route ${req.method}  <- (melewati batas waktu)
+src/middleware/error-handler.js:4 | angka 404 menjadi 405 | 404 <- Rute di luar kontrak rute yang tidak terdaftar dijawab 404 dalam format JSON
+src/middleware/error-handler.js:8 | kondisi selalu benar | res.headersSent <- errorHandler meneruskan status, pesan, dan rincian AppError
+src/middleware/error-handler.js:8 | kondisi selalu salah | res.headersSent <- errorHandler menyerahkan ke Express bila respons sudah terkirim
+src/middleware/error-handler.js:9 | === menjadi !== | error.status === 400 <- POST /loans - validasi body menolak JSON yang rusak
+src/middleware/error-handler.js:9 | angka 400 menjadi 401 | 400 <- POST /loans - validasi body menolak JSON yang rusak
+src/middleware/error-handler.js:9 | teks diganti | 'body' <- POST /loans - validasi body menolak JSON yang rusak
+src/middleware/error-handler.js:10 | ternary selalu benar | error instanceof AppError <- errorHandler menyembunyikan pesan error yang tidak dikenal
+src/middleware/error-handler.js:10 | ternary selalu salah | error instanceof AppError <- errorHandler meneruskan status, pesan, dan rincian AppError
+src/middleware/error-handler.js:10 | ternary selalu benar | isMalformedJson <- errorHandler menyembunyikan pesan error yang tidak dikenal
+src/middleware/error-handler.js:10 | ternary selalu salah | isMalformedJson <- POST /loans - validasi body menolak JSON yang rusak
+src/middleware/error-handler.js:10 | angka 400 menjadi 401 | 400 <- POST /loans - validasi body menolak JSON yang rusak
+src/middleware/error-handler.js:10 | angka 500 menjadi 501 | 500 <- errorHandler menyembunyikan pesan error yang tidak dikenal
+src/middleware/error-handler.js:11 | ternary selalu benar | status === 500 <- errorHandler meneruskan status, pesan, dan rincian AppError
+src/middleware/error-handler.js:11 | ternary selalu salah | status === 500 <- errorHandler menyembunyikan pesan error yang tidak dikenal
+src/middleware/error-handler.js:11 | === menjadi !== | status === 500 <- errorHandler meneruskan status, pesan, dan rincian AppError
+src/middleware/error-handler.js:11 | angka 500 menjadi 501 | 500 <- errorHandler menyembunyikan pesan error yang tidak dikenal
+src/middleware/error-handler.js:11 | teks diganti | 'An unexpected error occurred' <- errorHandler menyembunyikan pesan error yang tidak dikenal
+src/middleware/error-handler.js:12 | kondisi selalu salah | status === 500 <- errorHandler menyembunyikan pesan error yang tidak dikenal
+src/middleware/error-handler.js:12 | === menjadi !== | status === 500 <- errorHandler menyembunyikan pesan error yang tidak dikenal
+src/middleware/error-handler.js:12 | angka 500 menjadi 501 | 500 <- errorHandler menyembunyikan pesan error yang tidak dikenal
+src/middleware/error-handler.js:12 | pernyataan dihapus | console.error(error); <- errorHandler menyembunyikan pesan error yang tidak dikenal
+src/middleware/error-handler.js:13 | false menjadi true | false <- errorHandler meneruskan status, pesan, dan rincian AppError
+src/middleware/error-handler.js:13 | ?? menjadi && | error.details ?? null <- errorHandler meneruskan status, pesan, dan rincian AppError
+src/data/json-repository.js:10 | pernyataan dihapus | this.filePath = filePath; <- JsonRepository membaca berkas yang belum ada sebagai daftar kosong
+src/data/json-repository.js:11 | pernyataan dihapus | this.writeQueue = Promise.resolve(); <- JsonRepository membuat folder, menyimpan data, dan tidak meninggalkan berkas .tmp
+src/data/json-repository.js:16 | teks diganti | 'utf8' <- JsonRepository membaca berkas yang belum ada sebagai daftar kosong
+src/data/json-repository.js:18 | kondisi selalu benar | !Array.isArray(rows) <- JsonRepository mengembalikan null saat mencari, mengubah, atau menghapus id yang tidak ada
+src/data/json-repository.js:18 | kondisi selalu salah | !Array.isArray(rows) <- JsonRepository melempar error bila isi berkas bukan array
+src/data/json-repository.js:18 | negasi dihapus | !Array.isArray(rows) <- JsonRepository mengembalikan null saat mencari, mengubah, atau menghapus id yang tidak ada
+src/data/json-repository.js:21 | kondisi selalu benar | error.code === 'ENOENT' <- JsonRepository melempar error bila isi berkas JSON rusak
+src/data/json-repository.js:21 | kondisi selalu salah | error.code === 'ENOENT' <- JsonRepository membaca berkas yang belum ada sebagai daftar kosong
+src/data/json-repository.js:21 | === menjadi !== | error.code === 'ENOENT' <- JsonRepository membaca berkas yang belum ada sebagai daftar kosong
+src/data/json-repository.js:21 | teks diganti | 'ENOENT' <- JsonRepository membaca berkas yang belum ada sebagai daftar kosong
+src/data/json-repository.js:28 | pernyataan dihapus | await mkdir(dirname(this.filePath), { recursive: true }); <- JsonRepository membuat folder, menyimpan data, dan tidak meninggalkan berkas .tmp
+src/data/json-repository.js:28 | true menjadi false | true <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/data/json-repository.js:30 | pernyataan dihapus | await writeFile(temporaryPath, `${JSON.stringify(rows, null, 2)}\n`, 'utf8'); <- JsonRepository membuat folder, menyimpan data, dan tidak meninggalkan berkas .tmp
+src/data/json-repository.js:30 | teks diganti | 'utf8' <- JsonRepository membuat folder, menyimpan data, dan tidak meninggalkan berkas .tmp
+src/data/json-repository.js:31 | pernyataan dihapus | await rename(temporaryPath, this.filePath); <- JsonRepository membuat folder, menyimpan data, dan tidak meninggalkan berkas .tmp
+src/data/json-repository.js:33 | pernyataan dihapus | this.writeQueue = this.writeQueue.then(write, write); <- JsonRepository membuat folder, menyimpan data, dan tidak meninggalkan berkas .tmp
+src/data/json-repository.js:40 | pernyataan dihapus | rows.push(created); <- JsonRepository membuat folder, menyimpan data, dan tidak meninggalkan berkas .tmp
+src/data/json-repository.js:41 | pernyataan dihapus | await this.writeAll(rows); <- JsonRepository membuat folder, menyimpan data, dan tidak meninggalkan berkas .tmp
+src/data/json-repository.js:45 | ?? menjadi && | (await this.readAll()).find((row) => row.id === id) ?? null <- JsonRepository mengembalikan null saat mencari, mengubah, atau menghapus id yang tidak ada
+src/data/json-repository.js:45 | === menjadi !== | row.id === id <- JsonRepository mengembalikan null saat mencari, mengubah, atau menghapus id yang tidak ada
+src/data/json-repository.js:47 | ?? menjadi && | (await this.readAll()).find(predicate) ?? null <- POST /books menolak ISBN yang sudah dipakai tanpa membedakan huruf besar
+src/data/json-repository.js:51 | === menjadi !== | row.id === id <- JsonRepository mengembalikan null saat mencari, mengubah, atau menghapus id yang tidak ada
+src/data/json-repository.js:52 | kondisi selalu benar | index < 0 <- POST /loans - berhasil mengurangi availableCopies buku yang dipinjam sebanyak 1 tanpa mengubah data lain
+src/data/json-repository.js:52 | kondisi selalu salah | index < 0 <- JsonRepository mengembalikan null saat mencari, mengubah, atau menghapus id yang tidak ada
+src/data/json-repository.js:52 | < menjadi <= | index < 0 <- POST /loans - berhasil mengurangi availableCopies buku yang dipinjam sebanyak 1 tanpa mengubah data lain
+src/data/json-repository.js:52 | angka 0 menjadi 1 | 0 <- PATCH /books/:id mengubah hanya field yang dikirim dan memperbarui updatedAt
+src/data/json-repository.js:53 | pernyataan dihapus | rows[index] = { ...rows[index], ...changes, updatedAt: new Date().toISOString() }; <- POST /loans - berhasil mengurangi availableCopies buku yang dipinjam sebanyak 1 tanpa mengubah data lain
+src/data/json-repository.js:54 | pernyataan dihapus | await this.writeAll(rows); <- POST /loans - berhasil mengurangi availableCopies buku yang dipinjam sebanyak 1 tanpa mengubah data lain
+src/data/json-repository.js:60 | === menjadi !== | row.id === id <- JsonRepository mengembalikan null saat mencari, mengubah, atau menghapus id yang tidak ada
+src/data/json-repository.js:61 | kondisi selalu benar | index < 0 <- DELETE /books/:id menghapus hanya buku yang diminta dan menjawab 204 tanpa isi
+src/data/json-repository.js:61 | kondisi selalu salah | index < 0 <- JsonRepository mengembalikan null saat mencari, mengubah, atau menghapus id yang tidak ada
+src/data/json-repository.js:61 | < menjadi <= | index < 0 <- DELETE /books/:id menghapus hanya buku yang diminta dan menjawab 204 tanpa isi
+src/data/json-repository.js:61 | angka 0 menjadi 1 | 0 <- DELETE /books/:id menghapus hanya buku yang diminta dan menjawab 204 tanpa isi
+src/data/json-repository.js:62 | angka 1 menjadi 2 | 1 <- DELETE /books/:id menghapus hanya buku yang diminta dan menjawab 204 tanpa isi
+src/data/json-repository.js:63 | pernyataan dihapus | await this.writeAll(rows); <- DELETE /books/:id menghapus hanya buku yang diminta dan menjawab 204 tanpa isi
+src/controllers/library-controller.js:5 | angka 200 menjadi 201 | 200 <- GET /books mengembalikan daftar kosong dengan paginasi bawaan
+src/controllers/library-controller.js:5 | true menjadi false | true <- GET /books mengembalikan daftar kosong dengan paginasi bawaan
+src/controllers/library-controller.js:9 | angka 201 menjadi 202 | 201 <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/controllers/library-controller.js:11 | pernyataan dihapus | await libraryService.deleteBook(req.params.id); <- DELETE /books/:id menghapus hanya buku yang diminta dan menjawab 204 tanpa isi
+src/controllers/library-controller.js:11 | angka 204 menjadi 205 | 204 <- DELETE /books/:id menghapus hanya buku yang diminta dan menjawab 204 tanpa isi
+src/controllers/library-controller.js:14 | angka 201 menjadi 202 | 201 <- POST /members menyimpan anggota dengan email huruf kecil
+src/controllers/library-controller.js:16 | pernyataan dihapus | await libraryService.deleteMember(req.params.id); <- DELETE /members/:id menghapus hanya anggota yang diminta dan menjawab 204 tanpa isi
+src/controllers/library-controller.js:16 | angka 204 menjadi 205 | 204 <- DELETE /members/:id menghapus hanya anggota yang diminta dan menjawab 204 tanpa isi
+src/controllers/library-controller.js:17 | angka 201 menjadi 202 | 201 <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya

@@ -1,12 +1,16 @@
 // Unit test untuk fungsi dan kelas yang diuji langsung, tanpa lewat HTTP.
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
+import { z } from 'zod';
 import { JsonRepository } from '../src/data/json-repository.js';
+import { booksRepository, loansRepository, membersRepository } from '../src/data/repositories.js';
 import { errorHandler } from '../src/middleware/error-handler.js';
 import { AppError } from '../src/utils/app-error.js';
 import { paginateAndSort } from '../src/utils/pagination.js';
+import { validate } from '../src/utils/validate.js';
 
 describe('paginateAndSort', () => {
   const items = [{ n: 10, t: 'b' }, { n: 9, t: 'C' }, { n: null, t: 'a' }];
@@ -15,8 +19,28 @@ describe('paginateAndSort', () => {
     expect(paginateAndSort(items, { sortBy: 'n' }, ['n']).items.map((item) => item.n)).toEqual([null, 9, 10]);
   });
 
+  test.each([
+    ['0 dan null', [0, null]], ['null dan 0', [null, 0]], ['teks dan null', ['a', null]], ['null dan teks', [null, 'a']],
+  ])('menaruh null lebih dulu: %s', (_name, values) => {
+    const rows = values.map((n) => ({ n }));
+    expect(paginateAndSort(rows, { sortBy: 'n' }, ['n']).items[0].n).toBeNull();
+  });
+
   test('mengurutkan teks tanpa membedakan huruf besar', () => {
     expect(paginateAndSort(items, { sortBy: 't', order: 'DESC' }, ['t']).items.map((item) => item.t)).toEqual(['C', 'b', 'a']);
+  });
+
+  test('mempertahankan urutan asal untuk teks yang hanya berbeda huruf besar', () => {
+    const rows = [{ t: 'A', no: 1 }, { t: 'a', no: 2 }, { t: 'A', no: 3 }];
+    expect(paginateAndSort(rows, { sortBy: 't' }, ['t']).items.map((item) => item.no)).toEqual([1, 2, 3]);
+  });
+
+  test.each([
+    ['page', { page: '0', limit: '0', sortBy: 'x', order: 'y' }],
+    ['limit', { limit: '0', sortBy: 'x', order: 'y' }],
+    ['sortBy', { sortBy: 'x', order: 'y' }],
+  ])('melaporkan %s lebih dulu bila beberapa parameter salah', (field, query) => {
+    expect(() => paginateAndSort(items, query, ['n'])).toThrow(expect.objectContaining({ details: [expect.objectContaining({ field })] }));
   });
 
   test('tidak mengubah array asal', () => {
@@ -71,11 +95,24 @@ describe('JsonRepository', () => {
     expect(await repository.readAll()).toEqual([created]);
   });
 
-  test.each([['JSON rusak', '{rusak'], ['bukan array', '{}']])('melempar error bila isi berkas %s', async (_name, contents) => {
+  test.each([['JSON rusak', '{rusak', SyntaxError], ['bukan array', '{}', 'Expected a JSON array']])('melempar error bila isi berkas %s', async (_name, contents, error) => {
     const file = join(directory, 'rusak.json');
     await writeFile(file, contents);
-    await expect(new JsonRepository(file).readAll()).rejects.toThrow();
+    await expect(new JsonRepository(file).readAll()).rejects.toThrow(error);
   });
+});
+
+test('repository bawaan menyimpan ke folder data/ di akar proyek', () => {
+  const data = resolve(fileURLToPath(new URL('../data', import.meta.url)));
+  expect([booksRepository, membersRepository, loansRepository].map((item) => item.filePath))
+    .toEqual([join(data, 'books.json'), join(data, 'members.json'), join(data, 'loans.json')]);
+});
+
+test('validate menyebut letak field bertingkat dengan titik', () => {
+  const schema = z.object({ alamat: z.object({ kota: z.string() }) });
+  expect(() => validate(schema, { alamat: { kota: 1 } })).toThrow(expect.objectContaining({
+    status: 400, details: [{ field: 'alamat.kota', message: expect.any(String) }],
+  }));
 });
 
 describe('errorHandler', () => {
@@ -85,12 +122,26 @@ describe('errorHandler', () => {
   };
   afterEach(() => { jest.restoreAllMocks(); });
 
-  test('meneruskan status, pesan, dan rincian AppError', () => {
+  test('meneruskan status, pesan, dan rincian AppError tanpa mencatatnya ke log', () => {
+    const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
     const response = makeResponse();
     errorHandler(new AppError(409, 'Bentrok', [{ field: 'x', message: 'y' }]), {}, response, jest.fn());
 
     expect(response.status).toHaveBeenCalledWith(409);
     expect(response.json).toHaveBeenCalledWith({ success: false, data: null, error: { message: 'Bentrok', details: [{ field: 'x', message: 'y' }] } });
+    expect(consoleError).not.toHaveBeenCalled();
+  });
+
+  test.each([
+    ['SyntaxError biasa', new SyntaxError('x')],
+    ['SyntaxError berstatus 400 tanpa body', Object.assign(new SyntaxError('x'), { status: 400 })],
+    ['error lain berstatus 400 dengan body', Object.assign(new TypeError('x'), { status: 400, body: '{' })],
+  ])('tidak menganggap %s sebagai JSON rusak dari klien', (_name, error) => {
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    const response = makeResponse();
+    errorHandler(error, {}, response, jest.fn());
+
+    expect(response.status).toHaveBeenCalledWith(500);
   });
 
   test('menyembunyikan pesan error yang tidak dikenal', () => {

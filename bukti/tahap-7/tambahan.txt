@@ -1,0 +1,117 @@
+Kontrol tanpa mutasi: 212 tes lulus
+Mutan: 102 | terdeteksi: 95 | lolos: 7 | skor: 93.1%
+
+src/app.js: 4/5
+src/validation/schemas.js: 11/11
+src/utils/pagination.js: 14/18
+src/utils/validate.js: 2/2
+src/services/library-service.js: 30/32
+src/middleware/error-handler.js: 10/10
+src/data/json-repository.js: 8/8
+src/controllers/library-controller.js: 16/16
+
+== LOLOS ==
+src/app.js:8 | properti dihapus | limit: '100kb'
+src/utils/pagination.js:8 | dua pemeriksaan ditukar | if (!Number.isInteger(page) || page < 1) throw new AppError(400, 'Invalid query parameters
+src/utils/pagination.js:9 | dua pemeriksaan ditukar | if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new AppError(400, 'Invalid
+src/utils/pagination.js:10 | dua pemeriksaan ditukar | if (!allowedSortFields.includes(sortBy)) throw new AppError(400, 'Invalid query parameters
+src/utils/pagination.js:18 | properti dihapus | sensitivity: 'base'
+src/services/library-service.js:21 | dua pemeriksaan ditukar | if (changes.isbn && changes.isbn.toLowerCase() !== book.isbn.toLowerCase() && await booksR
+src/services/library-service.js:77 | dua pemeriksaan ditukar | if (query.status) loans = loans.filter((loan) => loan.status === query.status); if (query.
+
+== TERDETEKSI ==
+src/app.js:9 | properti dihapus | success: true,  <- Rute di luar kontrak GET /health menjawab status ok
+src/app.js:9 | properti dihapus | data: { status: 'ok' },  <- Rute di luar kontrak GET /health menjawab status ok
+src/app.js:9 | properti dihapus | error: null <- Rute di luar kontrak GET /health menjawab status ok
+src/app.js:9 | properti dihapus | status: 'ok' <- Rute di luar kontrak GET /health menjawab status ok
+src/validation/schemas.js:5 | properti dihapus | title: text('Title'),  <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/validation/schemas.js:5 | properti dihapus | author: text('Author'),  <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/validation/schemas.js:6 | properti dihapus | isbn: z.string().trim().min(10, 'ISBN must be at least 10 characters').max(17, 'ISBN must  <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/validation/schemas.js:7 | properti dihapus | category: text('Category'),  <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/validation/schemas.js:8 | properti dihapus | totalCopies: z.number().int().min(1, 'Total copies must be at least 1') <- (berkas gagal dimuat)
+src/validation/schemas.js:12 | properti dihapus | name: text('Name'),  <- POST /members menyimpan anggota dengan email huruf kecil
+src/validation/schemas.js:13 | properti dihapus | email: z.email('Enter a valid email address').trim().toLowerCase(),  <- POST /members menyimpan anggota dengan email huruf kecil
+src/validation/schemas.js:14 | properti dihapus | phone: text('Phone'),  <- POST /members menyimpan anggota dengan email huruf kecil
+src/validation/schemas.js:15 | properti dihapus | membershipType: z.enum(['standard', 'premium', 'student'], 'Membership type must be standa <- (berkas gagal dimuat)
+src/validation/schemas.js:18 | properti dihapus | bookId: z.uuid('Book ID must be a valid UUID'),  <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/validation/schemas.js:18 | properti dihapus | memberId: z.uuid('Member ID must be a valid UUID') <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/utils/pagination.js:8 | properti dihapus | field: 'page',  <- paginateAndSort menolak {"page":"1.5"}
+src/utils/pagination.js:8 | properti dihapus | message: 'Must be a positive integer' <- GET /books menolak page=0 dengan 400
+src/utils/pagination.js:9 | properti dihapus | field: 'limit',  <- paginateAndSort menolak {"limit":"0"}
+src/utils/pagination.js:9 | properti dihapus | message: 'Must be an integer between 1 and 100' <- GET /books menolak limit=101 dengan 400
+src/utils/pagination.js:10 | properti dihapus | field: 'sortBy',  <- GET /books menolak sortBy=warna dengan 400
+src/utils/pagination.js:10 | properti dihapus | message: `Must be one of: ${allowedSortFields.join(', ')}` <- GET /books menolak sortBy=warna dengan 400
+src/utils/pagination.js:11 | properti dihapus | field: 'order',  <- GET /books menolak order=naik dengan 400
+src/utils/pagination.js:11 | properti dihapus | message: 'Must be asc or desc' <- GET /books menolak order=naik dengan 400
+src/utils/pagination.js:23 | properti dihapus | items: sorted.slice((page - 1) * limit, page * limit),  <- paginateAndSort mengurutkan angka sebagai angka dan menaruh null lebih dulu
+src/utils/pagination.js:24 | properti dihapus | pagination: { page, limit, total, totalPages: Math.ceil(total / limit) } <- (berkas gagal dimuat)
+src/utils/pagination.js:24 | properti dihapus | page,  <- paginateAndSort mengembalikan items kosong untuk halaman yang melewati akhir
+src/utils/pagination.js:24 | properti dihapus | limit,  <- paginateAndSort mengembalikan items kosong untuk halaman yang melewati akhir
+src/utils/pagination.js:24 | properti dihapus | total,  <- paginateAndSort mengembalikan items kosong untuk halaman yang melewati akhir
+src/utils/pagination.js:24 | properti dihapus | totalPages: Math.ceil(total / limit) <- paginateAndSort mengembalikan items kosong untuk halaman yang melewati akhir
+src/utils/validate.js:7 | properti dihapus | field: issue.path.join('.') || source,  <- POST /books menolak judul berisi spasi saja dengan 400
+src/utils/validate.js:8 | properti dihapus | message: issue.message <- (berkas gagal dimuat)
+src/services/library-service.js:9 | properti dihapus | async listBooks(query) { let books = await booksRepository.readAll(); for (const field of  <- GET /books mengembalikan daftar kosong dengan paginasi bawaan
+src/services/library-service.js:14 | properti dihapus | async getBook(id) { const book = await booksRepository.findById(id); if (!book) throw new  <- GET /books/:id mengembalikan buku yang diminta
+src/services/library-service.js:15 | properti dihapus | async createBook(input) { if (await booksRepository.findOne((book) => book.isbn.toLowerCas <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/services/library-service.js:19 | properti dihapus | async updateBook(id, changes) { const book = await this.getBook(id); if (changes.isbn && c <- PATCH /books/:id mengubah hanya field yang dikirim dan memperbarui updatedAt
+src/services/library-service.js:29 | properti dihapus | async deleteBook(id) { await this.getBook(id); if (await loansRepository.findOne((loan) => <- DELETE /books/:id menghapus hanya buku yang diminta dan menjawab 204 tanpa isi
+src/services/library-service.js:34 | properti dihapus | async listMembers(query) { return paginateAndSort(await membersRepository.readAll(), query <- GET /members mengurutkan dan membagi hasil per halaman
+src/services/library-service.js:35 | properti dihapus | async getMember(id) { const member = await membersRepository.findById(id); if (!member) th <- GET /members/:id mengembalikan anggota yang diminta
+src/services/library-service.js:36 | properti dihapus | async createMember(input) { if (await membersRepository.findOne((member) => member.email.t <- POST /members menyimpan anggota dengan email huruf kecil
+src/services/library-service.js:40 | properti dihapus | async updateMember(id, changes) { const member = await this.getMember(id); if (changes.ema <- PATCH /members/:id mengubah hanya field yang dikirim
+src/services/library-service.js:45 | properti dihapus | async deleteMember(id) { await this.getMember(id); if (await loansRepository.findOne((loan <- DELETE /members/:id menghapus hanya anggota yang diminta dan menjawab 204 tanpa isi
+src/services/library-service.js:50 | properti dihapus | async issueLoan({ bookId, memberId }) { const book = await this.getBook(bookId); await thi <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/services/library-service.js:63 | properti dihapus | async returnLoan(id) { const loan = await loansRepository.findById(id); if (!loan) throw n <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:75 | properti dihapus | async listLoans(query) { let loans = await loansRepository.readAll(); if (query.status) lo <- (berkas gagal dimuat)
+src/services/library-service.js:17 | properti dihapus | ...input,  <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/services/library-service.js:17 | properti dihapus | availableCopies: input.totalCopies <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/services/library-service.js:53 | dua pemeriksaan ditukar | if (book.availableCopies < 1) throw new AppError(409, 'No copies of this book are availabl <- POST /loans - data tidak ditemukan dan urutan pemeriksaan memeriksa stok sebelum batas pinjaman
+src/services/library-service.js:59 | properti dihapus | bookId,  <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/services/library-service.js:59 | properti dihapus | memberId,  <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/services/library-service.js:59 | properti dihapus | issuedAt: issuedAt.toISOString(),  <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/services/library-service.js:59 | properti dihapus | dueAt: dueAt.toISOString(),  <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/services/library-service.js:59 | properti dihapus | returnedAt: null,  <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/services/library-service.js:59 | properti dihapus | status: ACTIVE,  <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/services/library-service.js:59 | properti dihapus | lateFee: null <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/services/library-service.js:60 | properti dihapus | availableCopies: book.availableCopies - 1 <- POST /loans - berhasil mengurangi availableCopies buku yang dipinjam sebanyak 1 tanpa mengubah data lain
+src/services/library-service.js:65 | dua pemeriksaan ditukar | if (!loan) throw new AppError(404, 'Loan not found'); if (loan.status !== ACTIVE) throw ne <- POST /loans/:id/return menjawab 404 bila peminjaman tidak ada
+src/services/library-service.js:71 | properti dihapus | status: 'returned',  <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:71 | properti dihapus | returnedAt: returnedAt.toISOString(),  <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:71 | properti dihapus | overdueDays,  <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:71 | properti dihapus | lateFee <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/services/library-service.js:72 | properti dihapus | availableCopies: book.availableCopies + 1 <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/middleware/error-handler.js:4 | properti dihapus | success: false,  <- Rute di luar kontrak rute yang tidak terdaftar dijawab 404 dalam format JSON
+src/middleware/error-handler.js:4 | properti dihapus | data: null,  <- Rute di luar kontrak rute yang tidak terdaftar dijawab 404 dalam format JSON
+src/middleware/error-handler.js:4 | properti dihapus | error: { message: `Route ${req.method} ${req.originalUrl} not found`, details: null } <- Rute di luar kontrak rute yang tidak terdaftar dijawab 404 dalam format JSON
+src/middleware/error-handler.js:4 | properti dihapus | message: `Route ${req.method} ${req.originalUrl} not found`,  <- Rute di luar kontrak rute yang tidak terdaftar dijawab 404 dalam format JSON
+src/middleware/error-handler.js:4 | properti dihapus | details: null <- Rute di luar kontrak rute yang tidak terdaftar dijawab 404 dalam format JSON
+src/middleware/error-handler.js:13 | properti dihapus | success: false,  <- errorHandler meneruskan status, pesan, dan rincian AppError tanpa mencatatnya ke log
+src/middleware/error-handler.js:13 | properti dihapus | data: null,  <- errorHandler meneruskan status, pesan, dan rincian AppError tanpa mencatatnya ke log
+src/middleware/error-handler.js:13 | properti dihapus | error: { message, details: error.details ?? null } <- errorHandler meneruskan status, pesan, dan rincian AppError tanpa mencatatnya ke log
+src/middleware/error-handler.js:13 | properti dihapus | message,  <- errorHandler meneruskan status, pesan, dan rincian AppError tanpa mencatatnya ke log
+src/middleware/error-handler.js:13 | properti dihapus | details: error.details ?? null <- errorHandler meneruskan status, pesan, dan rincian AppError tanpa mencatatnya ke log
+src/data/json-repository.js:28 | properti dihapus | recursive: true <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/data/json-repository.js:39 | properti dihapus | id: randomUUID(),  <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/data/json-repository.js:39 | properti dihapus | createdAt: new Date().toISOString(),  <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/data/json-repository.js:39 | properti dihapus | updatedAt: new Date().toISOString(),  <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/data/json-repository.js:39 | properti dihapus | ...record <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/data/json-repository.js:53 | properti dihapus | ...rows[index],  <- POST /loans - berhasil mengurangi availableCopies buku yang dipinjam sebanyak 1 tanpa mengubah data lain
+src/data/json-repository.js:53 | properti dihapus | ...changes,  <- PATCH /books/:id mengubah hanya field yang dikirim dan memperbarui updatedAt
+src/data/json-repository.js:53 | properti dihapus | updatedAt: new Date().toISOString() <- PATCH /books/:id mengubah hanya field yang dikirim dan memperbarui updatedAt
+src/controllers/library-controller.js:5 | properti dihapus | success: true,  <- GET /books mengembalikan daftar kosong dengan paginasi bawaan
+src/controllers/library-controller.js:5 | properti dihapus | data,  <- GET /books mengembalikan daftar kosong dengan paginasi bawaan
+src/controllers/library-controller.js:5 | properti dihapus | error: null <- GET /books mengembalikan daftar kosong dengan paginasi bawaan
+src/controllers/library-controller.js:7 | properti dihapus | listBooks: async (req, res) => ok(res, await libraryService.listBooks(req.query)),  <- GET /books mengembalikan daftar kosong dengan paginasi bawaan
+src/controllers/library-controller.js:8 | properti dihapus | getBook: async (req, res) => ok(res, await libraryService.getBook(req.params.id)),  <- GET /books/:id mengembalikan buku yang diminta
+src/controllers/library-controller.js:9 | properti dihapus | createBook: async (req, res) => ok(res, await libraryService.createBook(validate(bookCreat <- POST /books menyimpan buku dengan availableCopies sama dengan totalCopies
+src/controllers/library-controller.js:10 | properti dihapus | updateBook: async (req, res) => ok(res, await libraryService.updateBook(req.params.id, val <- PATCH /books/:id mengubah hanya field yang dikirim dan memperbarui updatedAt
+src/controllers/library-controller.js:11 | properti dihapus | deleteBook: async (req, res) => { await libraryService.deleteBook(req.params.id); return r <- DELETE /books/:id menghapus hanya buku yang diminta dan menjawab 204 tanpa isi
+src/controllers/library-controller.js:12 | properti dihapus | listMembers: async (req, res) => ok(res, await libraryService.listMembers(req.query)),  <- GET /members mengurutkan dan membagi hasil per halaman
+src/controllers/library-controller.js:13 | properti dihapus | getMember: async (req, res) => ok(res, await libraryService.getMember(req.params.id)),  <- GET /members/:id mengembalikan anggota yang diminta
+src/controllers/library-controller.js:14 | properti dihapus | createMember: async (req, res) => ok(res, await libraryService.createMember(validate(membe <- POST /members menyimpan anggota dengan email huruf kecil
+src/controllers/library-controller.js:15 | properti dihapus | updateMember: async (req, res) => ok(res, await libraryService.updateMember(req.params.id, <- PATCH /members/:id mengubah hanya field yang dikirim
+src/controllers/library-controller.js:16 | properti dihapus | deleteMember: async (req, res) => { await libraryService.deleteMember(req.params.id); retu <- DELETE /members/:id menghapus hanya anggota yang diminta dan menjawab 204 tanpa isi
+src/controllers/library-controller.js:17 | properti dihapus | issueLoan: async (req, res) => ok(res, await libraryService.issueLoan(validate(issueLoanSc <- POST /loans - berhasil membuat pinjaman aktif dengan jatuh tempo 14 hari dan menyimpannya
+src/controllers/library-controller.js:18 | properti dihapus | returnLoan: async (req, res) => ok(res, await libraryService.returnLoan(req.params.id)),  <- POST /loans/:id/return mencatat pengembalian dan menambah stok buku yang dipinjam
+src/controllers/library-controller.js:19 | properti dihapus | listLoans: async (req, res) => ok(res, await libraryService.listLoans(req.query)) <- (berkas gagal dimuat)

@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 import {
-  BOOK_ID, OLD_TIME, OTHER_BOOK_ID, OTHER_MEMBER_ID, UNKNOWN_ID, UUID_PATTERN,
+  BOOK_ID, OTHER_BOOK_ID, OTHER_MEMBER_ID, UNKNOWN_ID, UUID_PATTERN,
   expectRejected, expectServerError, failure, freezeDate, isolateData, makeBook, makeLoan, makeReturnedLoan, readRows, seed, send, sendRawJson, success,
 } from './bantuan/data-uji.js';
 
@@ -101,13 +101,15 @@ describe('POST /books', () => {
     expect(response.body.data).toMatchObject({ title: 'Bumi', isbn: '9786020332956' });
   });
 
-  test('menolak ISBN yang sudah dipakai tanpa membedakan huruf besar', async () => {
-    await seed({ books: [makeBook({ isbn: '979306279x' })] });
-    await expectRejected(send('post', '/books', newBook({ isbn: '979306279X' })), 409, 'A book with this ISBN already exists');
+  test.each([['979306279x', '979306279X'], ['979306279X', '979306279x']])('menolak ISBN yang sudah dipakai tanpa membedakan huruf besar: %s dan %s', async (stored, sent) => {
+    await seed({ books: [makeBook({ isbn: stored })] });
+    await expectRejected(send('post', '/books', newBook({ isbn: sent })), 409, 'A book with this ISBN already exists');
   });
 
   test.each([
     ['judul berisi spasi saja', { title: '   ' }, 'title', 'Title is required'],
+    ['penulis kosong', { author: '' }, 'author', 'Author is required'],
+    ['kategori kosong', { category: '' }, 'category', 'Category is required'],
     ['ISBN 9 karakter', { isbn: '123456789' }, 'isbn', 'ISBN must be at least 10 characters'],
     ['ISBN 18 karakter', { isbn: '123456789012345678' }, 'isbn', 'ISBN must be at most 17 characters'],
     ['totalCopies 0', { totalCopies: 0 }, 'totalCopies', 'Total copies must be at least 1'],
@@ -186,11 +188,28 @@ describe('PATCH /books/:id', () => {
     await expectRejected(send('patch', `/books/${BOOK_ID}`, { totalCopies: 1 }), 409, 'Total copies cannot be less than the number currently on loan');
   });
 
-  test('menolak ISBN milik buku lain, tetapi menerima ISBN sendiri', async () => {
-    await seed({ books: [makeBook(), makeBook({ id: OTHER_BOOK_ID, isbn: '9780735211292' })] });
+  test.each([['979306279x', '979306279X'], ['979306279X', '979306279x']])('menolak ISBN milik buku lain tanpa membedakan huruf besar: %s dan %s', async (stored, sent) => {
+    await seed({ books: [makeBook(), makeBook({ id: OTHER_BOOK_ID, isbn: stored })] });
+    await expectRejected(send('patch', `/books/${BOOK_ID}`, { isbn: sent }), 409, 'A book with this ISBN already exists');
+  });
 
-    await expectRejected(send('patch', `/books/${BOOK_ID}`, { isbn: '9780735211292' }), 409, 'A book with this ISBN already exists');
-    expect((await send('patch', `/books/${BOOK_ID}`, { isbn: '9789793062792' })).status).toBe(200);
+  test.each([
+    ['ISBN baru yang belum dipakai', '9789793062792', '9786020332956'],
+    ['ISBN sendiri', '9789793062792', '9789793062792'],
+    ['ISBN sendiri dengan huruf besar', '979306279x', '979306279X'],
+    ['ISBN sendiri dengan huruf kecil', '979306279X', '979306279x'],
+  ])('menerima %s', async (_name, stored, sent) => {
+    await seed({ books: [makeBook({ isbn: stored }), makeBook({ id: OTHER_BOOK_ID, isbn: '9780735211292' })] });
+
+    const response = await send('patch', `/books/${BOOK_ID}`, { isbn: sent });
+
+    expect(response.status).toBe(200);
+    expect((await readRows('books')).map((book) => book.isbn)).toEqual([sent, '9780735211292']);
+  });
+
+  test('memeriksa ISBN sebelum jumlah stok', async () => {
+    await seed({ books: [makeBook({ totalCopies: 5, availableCopies: 3 }), makeBook({ id: OTHER_BOOK_ID, isbn: '9780735211292' })] });
+    await expectRejected(send('patch', `/books/${BOOK_ID}`, { isbn: '9780735211292', totalCopies: 1 }), 409, 'A book with this ISBN already exists');
   });
 
   test('menolak body kosong, bahkan untuk id yang tidak ada', async () => {
@@ -229,7 +248,7 @@ describe('DELETE /books/:id', () => {
   });
 
   test('menjawab 404 bila buku tidak ada', async () => {
-    await seed({ books: [makeBook({ updatedAt: OLD_TIME })] });
+    await seed({ books: [makeBook()] });
     await expectRejected(send('delete', `/books/${UNKNOWN_ID}`), 404, 'Book not found');
   });
 });

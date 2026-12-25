@@ -46,9 +46,16 @@ describe('POST /members', () => {
     expect(await readRows('members')).toEqual([response.body.data]);
   });
 
-  test('menolak email yang sudah dipakai tanpa membedakan huruf besar', async () => {
-    await seed({ members: [makeMember()] });
-    await expectRejected(send('post', '/members', newMember({ email: 'BUDI@example.com' })), 409, 'A member with this email already exists');
+  test.each([['budi@example.com', 'BUDI@example.com'], ['BUDI@example.com', 'budi@example.com']])('menolak email yang sudah dipakai tanpa membedakan huruf besar: %s dan %s', async (stored, sent) => {
+    await seed({ members: [makeMember({ email: stored })] });
+    await expectRejected(send('post', '/members', newMember({ email: sent })), 409, 'A member with this email already exists');
+  });
+
+  test.each(['standard', 'premium', 'student'])('menerima membershipType %s', async (membershipType) => {
+    const response = await send('post', '/members', newMember({ membershipType }));
+
+    expect(response.status).toBe(201);
+    expect(response.body.data.membershipType).toBe(membershipType);
   });
 
   test.each([
@@ -56,6 +63,7 @@ describe('POST /members', () => {
     ['email diapit spasi (perilaku aktual)', { email: ' siti@example.com ' }, 'email', 'Enter a valid email address'],
     ['membershipType tidak dikenal', { membershipType: 'gold' }, 'membershipType', 'Membership type must be standard, premium, or student'],
     ['nama kosong', { name: '' }, 'name', 'Name is required'],
+    ['telepon kosong', { phone: '' }, 'phone', 'Phone is required'],
     ['field asing', { umur: 20 }, 'body', expect.stringContaining('umur')],
   ])('menolak %s dengan 400', async (_name, overrides, field, message) => {
     await expectRejected(send('post', '/members', newMember(overrides)), 400, 'Request validation failed', [{ field, message }]);
@@ -90,11 +98,18 @@ describe('PATCH /members/:id', () => {
     expect(await readRows('members')).toEqual([response.body.data, otherMember()]);
   });
 
-  test('menolak email milik anggota lain, tetapi menerima email sendiri', async () => {
+  test('menolak email milik anggota lain', async () => {
+    await seed({ members: [makeMember(), otherMember()] });
+    await expectRejected(send('patch', `/members/${MEMBER_ID}`, { email: 'ANI@example.com' }), 409, 'A member with this email already exists');
+  });
+
+  test.each([['email baru yang belum dipakai', 'budi.baru@example.com'], ['email sendiri', 'budi@example.com']])('menerima %s', async (_name, email) => {
     await seed({ members: [makeMember(), otherMember()] });
 
-    await expectRejected(send('patch', `/members/${MEMBER_ID}`, { email: 'ANI@example.com' }), 409, 'A member with this email already exists');
-    expect((await send('patch', `/members/${MEMBER_ID}`, { email: 'budi@example.com' })).status).toBe(200);
+    const response = await send('patch', `/members/${MEMBER_ID}`, { email });
+
+    expect(response.status).toBe(200);
+    expect((await readRows('members')).map((member) => member.email)).toEqual([email, 'ani@example.com']);
   });
 
   test('menolak body kosong', async () => {

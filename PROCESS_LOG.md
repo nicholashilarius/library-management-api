@@ -150,3 +150,26 @@ Pesan berikutnya hanya berisi alamat noreply GitHub (tidak disalin ke log ini).
 - Pemasangan paket ikut menaikkan versi `qs`. Ditemukan dengan membandingkan `package-lock.json` sebelum dan sesudah.
 
 **Keputusan mahasiswa:** menyetujui rencana Tahap 6 dan meminta berhenti setelahnya. Hasil implementasi belum ditinjau.
+
+## 25 Desember 2026 - Tahap 7: Pemeriksaan kualitas tes
+
+**Alat dan model:** Claude Code (aplikasi desktop, tab Code), model Claude Opus 5.6.
+
+**Prompt mahasiswa (utuh):**
+
+> Kerjakan langkah 7, lalu berhenti: Periksa kualitas tes: mutasi kode di salinan, perbaiki tes yang lemah, commit lokal
+
+**Yang dikerjakan AI:**
+1. Menulis skrip mutasi otomatis dan mengukur 187 tes dari Tahap 6: 36 dari 413 mutan lolos.
+2. Menelaah mutan yang lolos, lalu menambah 30 tes. Kode di `src/` tidak diubah.
+3. Mengukur ulang: 410/413 mutan dasar dan 100/102 mutan tambahan terdeteksi. Lima sisanya dijelaskan di `docs/kualitas-tes.md`.
+4. Membatasi Jest ke 2 pekerja di `package.json`, karena memori laptop habis saat banyak proses berjalan.
+
+**Kesalahan atau asumsi keliru dari AI:**
+- Tes buatan AI di Tahap 6 lulus semua dan coverage-nya 98,67%, tetapi tidak akan tahu bila semua penggantian ISBN atau email ditolak. Ditemukan lewat mutasi.
+- Skrip mutasi pertama menjalankan 6 proses sekaligus, sehingga Jest kehabisan memori dan berhenti paksa. Diturunkan menjadi 3, dan proses yang berhenti diulang.
+- Empat mutan sempat tercatat lolos padahal belum ternilai. Setelah diulang, keempatnya terdeteksi.
+- Enam mutan tambahan ternyata salah sintaks, sehingga "terdeteksi" tanpa alasan yang sah. Ditemukan dari catatan "berkas gagal dimuat", diperbaiki, lalu dinilai ulang.
+- Satu pemeriksaan urutan acak hanya menjalankan 166 tes, tetapi barisnya tetap berbunyi "166 passed". Ditemukan karena jumlahnya tidak 217.
+
+**Keputusan mahasiswa:** meminta Tahap 7 dikerjakan lalu berhenti. Hasilnya belum ditinjau.

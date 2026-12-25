@@ -8,7 +8,7 @@ import addFormats from 'ajv-formats';
 import request from 'supertest';
 import { app } from '../src/app.js';
 import { router } from '../src/routes/library-routes.js';
-import { isolateData, send, success } from './bantuan/data-uji.js';
+import { failure, isolateData, send, success } from './bantuan/data-uji.js';
 
 isolateData();
 
@@ -60,13 +60,14 @@ describe('Rute di luar kontrak', () => {
 
     expect(response.status).toBe(200);
     expect(response.body).toEqual(success({ status: 'ok' }));
+    expect(response.headers).not.toHaveProperty('x-powered-by');
   });
 
   test('rute yang tidak terdaftar dijawab 404 dalam format JSON', async () => {
     const response = await send('put', '/books/1', {});
 
     expect(response.status).toBe(404);
-    expect(response.body.error.message).toBe('Route PUT /api/v1/books/1 not found');
+    expect(response.body).toEqual(failure('Route PUT /api/v1/books/1 not found'));
   });
 
   test('/api-docs menampilkan Swagger UI beserta spesifikasinya', async () => {
