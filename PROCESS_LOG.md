@@ -1,0 +1,63 @@
+# Log Proses Penggunaan AI
+
+## 25 Desember 2026 - Tahap 1: Pemilihan produk
+
+**Alat dan model:** Claude Code (aplikasi desktop, tab Code), model Claude Opus 5.6.
+
+**Prompt mahasiswa (utuh):**
+
+> baca Claude.md difolder tersebut dan bantu saya mengerjakan tugasnya sampai selesai
+
+**Yang dikerjakan AI:**
+1. Membaca `CLAUDE.md` dan memeriksa versi perangkat lunak di laptop.
+2. Mencari repo lewat API pencarian GitHub dan pencarian web. Sebagian pencarian gagal karena batas permintaan GitHub (HTTP 403).
+3. Memeriksa daftar berkas repo yang menjanjikan, lalu memilih 3 finalis.
+4. Clone, instal dependensi, membaca kode, dan menjalankan ketiganya tanpa mengubah kode sumber.
+5. Menulis `docs/evaluasi-api.md`.
+
+**Ringkasan keluaran AI:** tabel perbandingan 3 kandidat, daftar perilaku tak terduga, dan saran memilih `library-management-api`.
+
+**Kesalahan atau asumsi keliru dari AI:**
+- Skrip uji pertama tidak memakai batas waktu. Permintaan ke Badminton-Booking-API menggantung dan perintah melewati batas 100 detik. AI menghentikan prosesnya, menambahkan batas 4 detik, lalu mengulang uji dari data bersih. Ditemukan oleh AI dari daftar proses dan port yang masih terbuka.
+- AI menyatakan sudah membaca kode ketiga kandidat, padahal keluaran untuk Badminton-Booking-API terpotong. AI mengoreksinya sendiri dan membaca sisanya.
+
+**Keputusan mahasiswa:** saran AI diterima, `library-management-api` dipilih. Alasan (kutipan): "perubahan kodenya paling kecil".
+
+### Lingkungan yang terdeteksi
+
+| Komponen | Nilai |
+| --- | --- |
+| CPU | Intel Core i5-12450HX generasi ke-12, 8 core / 12 thread |
+| RAM | 11,7 GB terbaca sistem |
+| Penyimpanan | SSD 477 GB |
+| Sistem operasi | Windows 11 Home Single Language, build 26300 |
+| Node.js / npm | v24.18.0 / 11.16.0 |
+| Git | 2.55.0.windows.3 |
+| Editor | Visual Studio Code 1.151.1 |
+
+## 25 Desember 2026 - Tahap 2: Menyalin repo
+
+**Alat dan model:** Claude Code (aplikasi desktop, tab Code), model Claude Opus 5.6.
+
+**Prompt mahasiswa (utuh):**
+
+> library-management-api
+> Saya lanjut ke Tahap 2 dengan API perpustakaan; perubahan kodenya paling kecil
+
+**Yang dikerjakan AI:**
+1. Menjadikan folder proyek repo Git dan mengambil riwayat asli (2 commit) dari repo sumber.
+2. Memberi tag `kondisi-awal` pada commit `cc64b85`, sebagai pembanding `git diff` di tahap akhir.
+3. Menamai repo asli `upstream` dan mematikan push ke sana.
+4. Menginstal dependensi dengan `npm ci --ignore-scripts` (66 paket), lalu menjalankan server. `GET /health`, `/books`, `/members`, dan `/loans` menjawab 200.
+5. Menambahkan catatan atribusi di `README.md`. Kode di `src/` tidak diubah.
+
+**Temuan:** `npm audit` melaporkan 1 kerentanan tingkat tinggi pada `body-parser` (GHSA-27r3-jxmh-p828). Belum diperbaiki agar kondisi awal tetap utuh.
+
+**Prompt lanjutan mahasiswa:**
+
+> Pakai email noreply
+> Anda kirim nama dan alamat noreply, lalu saya commit tanpa push
+
+Pesan berikutnya hanya berisi alamat noreply GitHub (tidak disalin ke log ini).
+
+**Keputusan mahasiswa:** commit memakai alamat noreply GitHub dan tidak di-push. Nama lengkap tidak disebutkan, jadi AI memakai username GitHub dari alamat itu sebagai nama penulis commit. Repo GitHub tujuan belum ditentukan.

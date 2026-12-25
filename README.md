@@ -1,5 +1,8 @@
 # Library Management API
 
+> **Atribusi.** Repo ini adalah salinan dari [Zenon-42/library-management-api](https://github.com/Zenon-42/library-management-api) (commit `cc64b85`), karya Surojit Barik, berlisensi MIT. Lisensi asli ada di [LICENSE](LICENSE).
+> Salinan ini dipakai untuk tugas UAS Pemrograman Web: dokumentasi OpenAPI dan pengujian otomatis API yang sudah ada. Kode asli ditandai dengan tag Git `kondisi-awal`.
+
 A small REST API for books, members, and loans. It uses Express 5, Zod, ES modules, and JSON files so the project is easy to run and inspect without a database server.
 
 ## Requirements
