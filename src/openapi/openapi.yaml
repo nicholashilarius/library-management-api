@@ -1,0 +1,718 @@
+openapi: 3.1.0
+info:
+  title: Library Management API
+  version: 1.0.0
+  description: |
+    API perpustakaan untuk mengelola buku, anggota, dan peminjaman.
+
+    Dokumen ini mencatat **perilaku aktual** API, termasuk yang tidak lazim.
+
+    **Bentuk respons.** Semua respons memakai `{ success, data, error }`, kecuali 204 yang tanpa isi.
+
+    **Urutan pemeriksaan.** Isi body diperiksa lebih dulu daripada keberadaan data. Body yang salah pada id yang tidak ada dijawab 400, bukan 404.
+
+    **Hal yang perlu diketahui:**
+    - Body di atas 100 kb, charset yang tidak didukung, dan encoding URL yang rusak dijawab 500, bukan 4xx.
+    - Permintaan tulis yang dikirim bersamaan bisa saling menimpa. Sebagian data bisa hilang walaupun dijawab 201.
+    - Tidak ada autentikasi.
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /api/v1
+    description: Server yang menampilkan halaman ini
+tags:
+  - name: Sistem
+    description: Pemeriksaan server
+  - name: Buku
+    description: Koleksi buku dan stoknya
+  - name: Anggota
+    description: Data anggota perpustakaan
+  - name: Peminjaman
+    description: Peminjaman, pengembalian, dan denda
+
+paths:
+  /health:
+    get:
+      tags: [Sistem]
+      operationId: cekKesehatan
+      summary: Memeriksa apakah server berjalan
+      responses:
+        '200':
+          description: Server berjalan
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsKesehatan' }
+
+  /books:
+    get:
+      tags: [Buku]
+      operationId: daftarBuku
+      summary: Menampilkan dan mencari buku
+      description: |
+        Filter `title`, `author`, dan `category` mencocokkan sebagian teks tanpa membedakan huruf besar. Semua filter yang diisi harus cocok.
+
+        Menulis parameter `title`, `author`, `category`, atau `order` dua kali menghasilkan 500.
+      parameters:
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/Limit' }
+        - name: sortBy
+          in: query
+          description: Kolom pengurutan
+          schema:
+            type: string
+            enum: [title, author, category, isbn, totalCopies, availableCopies, createdAt]
+            default: createdAt
+        - { $ref: '#/components/parameters/Order' }
+        - name: title
+          in: query
+          description: Potongan judul
+          schema: { type: string }
+        - name: author
+          in: query
+          description: Potongan nama penulis
+          schema: { type: string }
+        - name: category
+          in: query
+          description: Potongan kategori
+          schema: { type: string }
+      responses:
+        '200':
+          description: Daftar buku. Halaman yang melewati akhir menghasilkan `items` kosong.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsDaftarBuku' }
+        '400': { $ref: '#/components/responses/ParameterSalah' }
+        '500': { $ref: '#/components/responses/KesalahanServer' }
+    post:
+      tags: [Buku]
+      operationId: tambahBuku
+      summary: Menambah buku
+      description: '`availableCopies` diisi otomatis sama dengan `totalCopies`. ISBN hanya diperiksa panjangnya, bukan formatnya.'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BukuBaru' }
+      responses:
+        '201':
+          description: Buku ditambahkan
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsBuku' }
+        '400': { $ref: '#/components/responses/BodySalah' }
+        '409':
+          description: ISBN sudah dipakai buku lain, tanpa membedakan huruf besar
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsGagal' }
+              example:
+                success: false
+                data: null
+                error: { message: A book with this ISBN already exists, details: null }
+        '500': { $ref: '#/components/responses/KesalahanServer' }
+
+  /books/{id}:
+    parameters:
+      - { $ref: '#/components/parameters/IdBuku' }
+    get:
+      tags: [Buku]
+      operationId: lihatBuku
+      summary: Menampilkan satu buku
+      responses:
+        '200':
+          description: Data buku
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsBuku' }
+        '404': { $ref: '#/components/responses/BukuTidakAda' }
+        '500': { $ref: '#/components/responses/KesalahanServer' }
+    patch:
+      tags: [Buku]
+      operationId: ubahBuku
+      summary: Mengubah sebagian data buku
+      description: Mengubah `totalCopies` ikut menghitung ulang `availableCopies` berdasarkan jumlah yang sedang dipinjam.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BukuUbah' }
+      responses:
+        '200':
+          description: Data buku setelah diubah
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsBuku' }
+        '400': { $ref: '#/components/responses/BodySalah' }
+        '404': { $ref: '#/components/responses/BukuTidakAda' }
+        '409':
+          description: ISBN dipakai buku lain, atau `totalCopies` di bawah jumlah yang sedang dipinjam
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsGagal' }
+              examples:
+                isbn:
+                  summary: ISBN dipakai buku lain
+                  value:
+                    success: false
+                    data: null
+                    error: { message: A book with this ISBN already exists, details: null }
+                stok:
+                  summary: Jumlah di bawah yang dipinjam
+                  value:
+                    success: false
+                    data: null
+                    error: { message: Total copies cannot be less than the number currently on loan, details: null }
+        '500': { $ref: '#/components/responses/KesalahanServer' }
+    delete:
+      tags: [Buku]
+      operationId: hapusBuku
+      summary: Menghapus buku
+      description: Riwayat peminjaman yang sudah selesai tetap tersimpan dengan id buku yang dihapus.
+      responses:
+        '204':
+          description: Buku dihapus, tanpa isi respons
+        '404': { $ref: '#/components/responses/BukuTidakAda' }
+        '409':
+          description: Buku masih dipinjam
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsGagal' }
+              example:
+                success: false
+                data: null
+                error: { message: A book with active loans cannot be deleted, details: null }
+        '500': { $ref: '#/components/responses/KesalahanServer' }
+
+  /members:
+    get:
+      tags: [Anggota]
+      operationId: daftarAnggota
+      summary: Menampilkan anggota
+      description: Tidak ada filter. Parameter lain seperti `name` diabaikan. Menulis `order` dua kali menghasilkan 500.
+      parameters:
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/Limit' }
+        - name: sortBy
+          in: query
+          description: Kolom pengurutan
+          schema:
+            type: string
+            enum: [name, email, membershipType, createdAt]
+            default: createdAt
+        - { $ref: '#/components/parameters/Order' }
+      responses:
+        '200':
+          description: Daftar anggota
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsDaftarAnggota' }
+        '400': { $ref: '#/components/responses/ParameterSalah' }
+        '500': { $ref: '#/components/responses/KesalahanServer' }
+    post:
+      tags: [Anggota]
+      operationId: tambahAnggota
+      summary: Menambah anggota
+      description: Email disimpan dalam huruf kecil. Email yang diapit spasi ditolak 400.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnggotaBaru' }
+      responses:
+        '201':
+          description: Anggota ditambahkan
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsAnggota' }
+        '400': { $ref: '#/components/responses/BodySalah' }
+        '409': { $ref: '#/components/responses/EmailDipakai' }
+        '500': { $ref: '#/components/responses/KesalahanServer' }
+
+  /members/{id}:
+    parameters:
+      - { $ref: '#/components/parameters/IdAnggota' }
+    get:
+      tags: [Anggota]
+      operationId: lihatAnggota
+      summary: Menampilkan satu anggota
+      responses:
+        '200':
+          description: Data anggota
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsAnggota' }
+        '404': { $ref: '#/components/responses/AnggotaTidakAda' }
+        '500': { $ref: '#/components/responses/KesalahanServer' }
+    patch:
+      tags: [Anggota]
+      operationId: ubahAnggota
+      summary: Mengubah sebagian data anggota
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnggotaUbah' }
+      responses:
+        '200':
+          description: Data anggota setelah diubah
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsAnggota' }
+        '400': { $ref: '#/components/responses/BodySalah' }
+        '404': { $ref: '#/components/responses/AnggotaTidakAda' }
+        '409': { $ref: '#/components/responses/EmailDipakai' }
+        '500': { $ref: '#/components/responses/KesalahanServer' }
+    delete:
+      tags: [Anggota]
+      operationId: hapusAnggota
+      summary: Menghapus anggota
+      responses:
+        '204':
+          description: Anggota dihapus, tanpa isi respons
+        '404': { $ref: '#/components/responses/AnggotaTidakAda' }
+        '409':
+          description: Anggota masih meminjam buku
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsGagal' }
+              example:
+                success: false
+                data: null
+                error: { message: A member with active loans cannot be deleted, details: null }
+        '500': { $ref: '#/components/responses/KesalahanServer' }
+
+  /loans:
+    get:
+      tags: [Peminjaman]
+      operationId: daftarPinjaman
+      summary: Menampilkan peminjaman
+      description: Menulis `order` dua kali menghasilkan 500.
+      parameters:
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/Limit' }
+        - name: sortBy
+          in: query
+          description: Kolom pengurutan
+          schema:
+            type: string
+            enum: [issuedAt, dueAt, returnedAt, status, lateFee, createdAt]
+            default: createdAt
+        - { $ref: '#/components/parameters/Order' }
+        - name: status
+          in: query
+          description: Status peminjaman. Nilai lain tidak ditolak, tetapi menghasilkan daftar kosong.
+          schema:
+            type: string
+            enum: [active, returned]
+        - name: overdue
+          in: query
+          description: Isi `true` untuk menampilkan pinjaman aktif yang lewat jatuh tempo. Nilai lain, termasuk `TRUE`, diabaikan.
+          schema: { type: boolean }
+      responses:
+        '200':
+          description: Daftar peminjaman
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsDaftarPinjaman' }
+        '400': { $ref: '#/components/responses/ParameterSalah' }
+        '500': { $ref: '#/components/responses/KesalahanServer' }
+    post:
+      tags: [Peminjaman]
+      operationId: pinjamBuku
+      summary: Meminjam buku
+      description: |
+        Mengurangi `availableCopies` sebanyak 1. Jatuh tempo 14 hari setelah tanggal pinjam.
+
+        Urutan pemeriksaan: body, buku, anggota, stok, lalu batas 3 pinjaman aktif. Batas ini sama untuk semua jenis keanggotaan, dan buku yang sama boleh dipinjam lebih dari sekali.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PinjamanBaru' }
+      responses:
+        '201':
+          description: Peminjaman dicatat
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsPinjaman' }
+        '400': { $ref: '#/components/responses/BodySalah' }
+        '404':
+          description: Buku atau anggota tidak ditemukan. UUID huruf besar juga dijawab 404.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsGagal' }
+              examples:
+                buku:
+                  summary: Buku tidak ada
+                  value:
+                    success: false
+                    data: null
+                    error: { message: Book not found, details: null }
+                anggota:
+                  summary: Anggota tidak ada
+                  value:
+                    success: false
+                    data: null
+                    error: { message: Member not found, details: null }
+        '409':
+          description: Stok habis, atau anggota sudah punya 3 pinjaman aktif. Bedakan lewat `error.message`.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsGagal' }
+              examples:
+                stok:
+                  summary: Stok habis
+                  value:
+                    success: false
+                    data: null
+                    error: { message: No copies of this book are available, details: null }
+                batas:
+                  summary: Batas pinjaman tercapai
+                  value:
+                    success: false
+                    data: null
+                    error: { message: A member cannot have more than 3 active loans, details: null }
+        '500': { $ref: '#/components/responses/KesalahanServer' }
+
+  /loans/{id}/return:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Id peminjaman
+        schema: { type: string }
+        example: 2f1c7a34-5b0e-4a6d-9c81-0d5e6f7a8b9c
+    post:
+      tags: [Peminjaman]
+      operationId: kembalikanBuku
+      summary: Mengembalikan buku
+      description: Menambah `availableCopies` sebanyak 1. Dendanya 10 per hari penuh setelah jatuh tempo, jadi terlambat setengah hari dendanya 0.
+      responses:
+        '200':
+          description: Pengembalian dicatat beserta denda
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsPinjaman' }
+        '404':
+          description: Peminjaman tidak ditemukan
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsGagal' }
+              example:
+                success: false
+                data: null
+                error: { message: Loan not found, details: null }
+        '409':
+          description: Buku sudah dikembalikan
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResponsGagal' }
+              example:
+                success: false
+                data: null
+                error: { message: This loan has already been returned, details: null }
+        '500': { $ref: '#/components/responses/KesalahanServer' }
+
+components:
+  parameters:
+    Page:
+      name: page
+      in: query
+      description: Nomor halaman
+      schema: { type: integer, minimum: 1, default: 1 }
+    Limit:
+      name: limit
+      in: query
+      description: Jumlah data per halaman
+      schema: { type: integer, minimum: 1, maximum: 100, default: 10 }
+    Order:
+      name: order
+      in: query
+      description: Arah pengurutan, tidak membedakan huruf besar
+      schema: { type: string, enum: [asc, desc], default: asc }
+    IdBuku:
+      name: id
+      in: path
+      required: true
+      description: Id buku. Nilai yang bukan UUID dijawab 404.
+      schema: { type: string }
+      example: 7b1d2c3e-4f5a-4b6c-8d7e-9f0a1b2c3d4e
+    IdAnggota:
+      name: id
+      in: path
+      required: true
+      description: Id anggota. Nilai yang bukan UUID dijawab 404.
+      schema: { type: string }
+      example: 0a9b8c7d-6e5f-4a3b-9c2d-1e0f9a8b7c6d
+
+  responses:
+    ParameterSalah:
+      description: Parameter `page`, `limit`, `sortBy`, atau `order` tidak sah
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ResponsGagal' }
+          example:
+            success: false
+            data: null
+            error:
+              message: Invalid query parameters
+              details:
+                - { field: limit, message: Must be an integer between 1 and 100 }
+    BodySalah:
+      description: Isi body tidak sah, ada field yang tidak dikenal, atau JSON rusak. Untuk JSON rusak, `details` bernilai null.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ResponsGagal' }
+          example:
+            success: false
+            data: null
+            error:
+              message: Request validation failed
+              details:
+                - { field: body, message: Provide at least one field to update }
+    BukuTidakAda:
+      description: Buku tidak ditemukan
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ResponsGagal' }
+          example:
+            success: false
+            data: null
+            error: { message: Book not found, details: null }
+    AnggotaTidakAda:
+      description: Anggota tidak ditemukan
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ResponsGagal' }
+          example:
+            success: false
+            data: null
+            error: { message: Member not found, details: null }
+    EmailDipakai:
+      description: Email sudah dipakai anggota lain
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ResponsGagal' }
+          example:
+            success: false
+            data: null
+            error: { message: A member with this email already exists, details: null }
+    KesalahanServer:
+      description: Kesalahan server, dan juga beberapa kesalahan klien (lihat keterangan di awal dokumen)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ResponsGagal' }
+          example:
+            success: false
+            data: null
+            error: { message: An unexpected error occurred, details: null }
+
+  schemas:
+    Buku:
+      type: object
+      additionalProperties: false
+      required: [id, createdAt, updatedAt, title, author, isbn, category, totalCopies, availableCopies]
+      properties:
+        id: { type: string, format: uuid }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        title: { type: string, examples: [Laskar Pelangi] }
+        author: { type: string, examples: [Andrea Hirata] }
+        isbn: { type: string, examples: ['9789793062792'] }
+        category: { type: string, examples: [Novel] }
+        totalCopies: { type: integer, minimum: 1, examples: [3] }
+        availableCopies: { type: integer, description: Jumlah yang belum dipinjam, examples: [2] }
+    BukuBaru:
+      type: object
+      additionalProperties: false
+      required: [title, author, isbn, category, totalCopies]
+      properties:
+        title: { type: string, minLength: 1, examples: [Laskar Pelangi] }
+        author: { type: string, minLength: 1, examples: [Andrea Hirata] }
+        isbn: { type: string, minLength: 10, maxLength: 17, examples: ['9789793062792'] }
+        category: { type: string, minLength: 1, examples: [Novel] }
+        totalCopies: { type: integer, minimum: 1, examples: [3] }
+    BukuUbah:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      description: Isi minimal satu field
+      properties:
+        title: { type: string, minLength: 1, examples: [Laskar Pelangi (edisi revisi)] }
+        author: { type: string, minLength: 1 }
+        isbn: { type: string, minLength: 10, maxLength: 17 }
+        category: { type: string, minLength: 1 }
+        totalCopies: { type: integer, minimum: 1 }
+      examples:
+        - { title: Laskar Pelangi (edisi revisi) }
+    Anggota:
+      type: object
+      additionalProperties: false
+      required: [id, createdAt, updatedAt, name, email, phone, membershipType]
+      properties:
+        id: { type: string, format: uuid }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        name: { type: string, examples: [Budi Santoso] }
+        email: { type: string, format: email, examples: [budi@example.com] }
+        phone: { type: string, examples: ['081234567890'] }
+        membershipType: { $ref: '#/components/schemas/JenisKeanggotaan' }
+    AnggotaBaru:
+      type: object
+      additionalProperties: false
+      required: [name, email, phone, membershipType]
+      properties:
+        name: { type: string, minLength: 1, examples: [Budi Santoso] }
+        email: { type: string, format: email, examples: [budi@example.com] }
+        phone: { type: string, minLength: 1, description: Formatnya tidak diperiksa, examples: ['081234567890'] }
+        membershipType: { $ref: '#/components/schemas/JenisKeanggotaan' }
+    AnggotaUbah:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      description: Isi minimal satu field
+      properties:
+        name: { type: string, minLength: 1 }
+        email: { type: string, format: email }
+        phone: { type: string, minLength: 1 }
+        membershipType: { $ref: '#/components/schemas/JenisKeanggotaan' }
+      examples:
+        - { phone: '081200001111' }
+    JenisKeanggotaan:
+      type: string
+      enum: [standard, premium, student]
+    Pinjaman:
+      type: object
+      additionalProperties: false
+      required: [id, createdAt, updatedAt, bookId, memberId, issuedAt, dueAt, returnedAt, status, lateFee]
+      properties:
+        id: { type: string, format: uuid }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        bookId: { type: string, format: uuid }
+        memberId: { type: string, format: uuid }
+        issuedAt: { type: string, format: date-time, description: Tanggal pinjam }
+        dueAt: { type: string, format: date-time, description: Jatuh tempo }
+        returnedAt: { type: [string, 'null'], format: date-time, description: Null selama belum dikembalikan }
+        status: { type: string, enum: [active, returned] }
+        lateFee: { type: [integer, 'null'], description: Denda dalam rupee. Null selama belum dikembalikan., examples: [20] }
+        overdueDays: { type: integer, minimum: 0, description: Jumlah hari penuh keterlambatan. Baru ada setelah dikembalikan., examples: [2] }
+    PinjamanBaru:
+      type: object
+      additionalProperties: false
+      required: [bookId, memberId]
+      properties:
+        bookId: { type: string, format: uuid, examples: [7b1d2c3e-4f5a-4b6c-8d7e-9f0a1b2c3d4e] }
+        memberId: { type: string, format: uuid, examples: [0a9b8c7d-6e5f-4a3b-9c2d-1e0f9a8b7c6d] }
+    Paginasi:
+      type: object
+      additionalProperties: false
+      required: [page, limit, total, totalPages]
+      properties:
+        page: { type: integer, examples: [1] }
+        limit: { type: integer, examples: [10] }
+        total: { type: integer, description: Jumlah data setelah difilter, examples: [1] }
+        totalPages: { type: integer, description: Bernilai 0 jika tidak ada data, examples: [1] }
+    ResponsKesehatan:
+      type: object
+      additionalProperties: false
+      required: [success, data, error]
+      properties:
+        success: { type: boolean, const: true }
+        data:
+          type: object
+          additionalProperties: false
+          required: [status]
+          properties:
+            status: { type: string, const: ok }
+        error: { type: 'null' }
+    ResponsBuku:
+      type: object
+      additionalProperties: false
+      required: [success, data, error]
+      properties:
+        success: { type: boolean, const: true }
+        data: { $ref: '#/components/schemas/Buku' }
+        error: { type: 'null' }
+    ResponsDaftarBuku:
+      type: object
+      additionalProperties: false
+      required: [success, data, error]
+      properties:
+        success: { type: boolean, const: true }
+        data:
+          type: object
+          additionalProperties: false
+          required: [items, pagination]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/Buku' } }
+            pagination: { $ref: '#/components/schemas/Paginasi' }
+        error: { type: 'null' }
+    ResponsAnggota:
+      type: object
+      additionalProperties: false
+      required: [success, data, error]
+      properties:
+        success: { type: boolean, const: true }
+        data: { $ref: '#/components/schemas/Anggota' }
+        error: { type: 'null' }
+    ResponsDaftarAnggota:
+      type: object
+      additionalProperties: false
+      required: [success, data, error]
+      properties:
+        success: { type: boolean, const: true }
+        data:
+          type: object
+          additionalProperties: false
+          required: [items, pagination]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/Anggota' } }
+            pagination: { $ref: '#/components/schemas/Paginasi' }
+        error: { type: 'null' }
+    ResponsPinjaman:
+      type: object
+      additionalProperties: false
+      required: [success, data, error]
+      properties:
+        success: { type: boolean, const: true }
+        data: { $ref: '#/components/schemas/Pinjaman' }
+        error: { type: 'null' }
+    ResponsDaftarPinjaman:
+      type: object
+      additionalProperties: false
+      required: [success, data, error]
+      properties:
+        success: { type: boolean, const: true }
+        data:
+          type: object
+          additionalProperties: false
+          required: [items, pagination]
+          properties:
+            items: { type: array, items: { $ref: '#/components/schemas/Pinjaman' } }
+            pagination: { $ref: '#/components/schemas/Paginasi' }
+        error: { type: 'null' }
+    ResponsGagal:
+      type: object
+      additionalProperties: false
+      required: [success, data, error]
+      properties:
+        success: { type: boolean, const: false }
+        data: { type: 'null' }
+        error:
+          type: object
+          additionalProperties: false
+          required: [message, details]
+          properties:
+            message: { type: string }
+            details:
+              description: Daftar field yang salah, atau null
+              type: [array, 'null']
+              items:
+                type: object
+                additionalProperties: false
+                required: [field, message]
+                properties:
+                  field: { type: string }
+                  message: { type: string }
