@@ -193,3 +193,24 @@ Pesan berikutnya hanya berisi alamat noreply GitHub (tidak disalin ke log ini).
 - Kedua kegagalan itu berasal dari skrip uji, bukan dari API atau dokumennya.
 
 **Keputusan mahasiswa:** meminta Tahap 8 dikerjakan lalu berhenti. Hasilnya belum ditinjau.
+
+## 25 Desember 2026 - Penyusunan draf laporan
+
+**Alat dan model:** Claude Code (aplikasi desktop, tab Code), model Claude Opus 5.6.
+
+**Prompt mahasiswa (utuh):**
+
+> Susun draf laporan
+> Saya tulis semua bab di Word; bagian yang menunggu data Anda didaftar terpisah
+
+**Yang dikerjakan AI:**
+1. Menulis semua bab, daftar pustaka, dan lampiran dari log proses dan berkas bukti.
+2. Mencari 17 rujukan. Data terbit makalah dicocokkan lewat pencarian web, dan isi artikel Anthropic, blog AWS, serta spesifikasi OpenAPI dibuka langsung.
+3. Membuat dua diagram dan mengambil dua screenshot Swagger UI dari salinan proyek.
+4. Memeriksa tampilan setiap halaman dan mendaftar data yang masih ditunggu.
+
+**Kesalahan atau hal yang perlu diwaspadai:**
+- Draf pertama memuat kalimat yang melebihi bukti, misalnya "ketelitian AI" sebagai manfaat dan "kehabisan memori" sebagai penyebab pasti. Keduanya diubah.
+- Makalah dirujuk dari abstrak dan data terbitnya, tidak dibaca seluruhnya.
+
+**Keputusan mahasiswa:** meminta semua bab ditulis dalam format Word. Isi draf belum ditinjau.
