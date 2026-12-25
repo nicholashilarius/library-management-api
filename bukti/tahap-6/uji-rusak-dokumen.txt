@@ -1,0 +1,7 @@
+Dokumen OpenAPI dirusak di salinan proyek, lalu tests/openapi.test.js dijalankan (72 test).
+
+tanpa perubahan -> Tests:       72 passed, 72 total
+hapus status 409 pengembalian -> Tests:       1 failed, 71 passed, 72 total
+hapus field availableCopies dari Buku -> Tests:       9 failed, 63 passed, 72 total
+lateFee tidak boleh null -> Tests:       5 failed, 67 passed, 72 total
+hapus endpoint /health -> Tests:       2 failed, 70 passed, 72 total

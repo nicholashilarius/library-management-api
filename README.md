@@ -21,6 +21,17 @@ The API listens on `http://localhost:3000/api/v1`. Set `PORT` to use another por
 
 The JSON collections live in `data/books.json`, `data/members.json`, and `data/loans.json`. Records use generated UUIDs. Keep these files in version control only when you intentionally want to share their contents. JSON storage is intended for a small, single-process learning project; use SQLite or a transactional database for concurrent or production workloads.
 
+## Dokumentasi OpenAPI dan tes (tambahan tugas UAS)
+
+Jalankan `npm start`, lalu buka `http://localhost:3000/api-docs` untuk Swagger UI. Spesifikasinya ada di [`src/openapi/openapi.yaml`](src/openapi/openapi.yaml). Tombol "Try it out" mengubah isi `data/`.
+
+```powershell
+npm test
+npm run test:coverage
+```
+
+Tes memakai folder sementara, sehingga isi `data/` tidak berubah.
+
 ## Response format
 
 Successful responses use `{ "success": true, "data": ..., "error": null }`. Errors use `{ "success": false, "data": null, "error": { "message": "...", "details": [...] } }`. Validation details identify the failing `field` and explain the problem. `DELETE` returns `204 No Content` without a response body.

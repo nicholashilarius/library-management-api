@@ -127,3 +127,26 @@ Pesan berikutnya hanya berisi alamat noreply GitHub (tidak disalin ke log ini).
 - Rancangan percobaan AI tidak sepenuhnya memisahkan konteks: `CLAUDE.md` kemungkinan ikut terbaca oleh kedua subagent.
 
 **Keputusan mahasiswa:** meminta Tahap 5 dikerjakan lalu berhenti. Hasil perbandingan belum ditinjau.
+
+## 25 Desember 2026 - Tahap 6: Implementasi
+
+**Alat dan model:** Claude Code (aplikasi desktop, tab Code), model Claude Opus 5.6.
+
+**Prompt mahasiswa (utuh):**
+
+> Kerjakan langkah 6, lalu berhenti: Implementasi: OpenAPI 14 endpoint di ／api-docs dan unit test, perilaku API tetap
+
+**Yang dikerjakan AI:**
+1. Menulis `src/openapi/openapi.yaml` dari hasil analisis Tahap 4, dan memasang Swagger UI dengan 2 baris di `src/app.js`.
+2. Menulis 187 test. Tes `POST /loans` dikembangkan dari hasil percobaan B di Tahap 5.
+3. Merekam ulang 70 respons API. Hasilnya identik dengan baseline Tahap 3.
+4. Memeriksa tes dokumen dengan sengaja merusak OpenAPI, dan membuka Swagger UI di browser.
+
+**Ringkasan keluaran AI:** 187 test lulus, coverage 98,67% baris, dan 14 endpoint terdokumentasi. Rinciannya di `docs/implementasi.md`, keluaran aslinya di `bukti/tahap-6/`.
+
+**Kesalahan atau hal yang perlu diwaspadai:**
+- Semua tes lulus pada percobaan pertama. Itu belum membuktikan tesnya berguna, jadi pemeriksaan mutasi tetap diperlukan di Tahap 7.
+- Angka 187 mudah disalahartikan: 68 di antaranya mencocokkan dokumen dengan rekaman, bukan memanggil API.
+- Pemasangan paket ikut menaikkan versi `qs`. Ditemukan dengan membandingkan `package-lock.json` sebelum dan sesudah.
+
+**Keputusan mahasiswa:** menyetujui rencana Tahap 6 dan meminta berhenti setelahnya. Hasil implementasi belum ditinjau.

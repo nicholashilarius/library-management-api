@@ -1,0 +1,8 @@
+$ diff bukti/tahap-3/respons-normal.json <rekaman setelah implementasi>
+(tidak ada perbedaan: 70 respons identik)
+
+$ git diff --stat kondisi-awal -- src data
+ src/app.js               |   2 +
+ src/openapi/openapi.yaml | 718 +++++++++++++++++++++++++++++++++++++++++++++++
+ src/openapi/swagger.js   |   7 +
+ 3 files changed, 727 insertions(+)
