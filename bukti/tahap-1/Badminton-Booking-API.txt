@@ -1,0 +1,10 @@
+### Badminton-Booking-API
+GET /api/court -> GAGAL The operation was aborted due to timeout
+GET /api/user -> GAGAL The operation was aborted due to timeout
+GET /api/booking -> GAGAL The operation was aborted due to timeout
+LOG 🚀 Server running on http://localhost:3000
+Failed to connect to database: [Error: SQLITE_CANTOPEN: unable to open database file] {
+  errno: 14,
+  code: 'SQLITE_CANTOPEN'
+}
+

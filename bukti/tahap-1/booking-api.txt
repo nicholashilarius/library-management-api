@@ -1,0 +1,23 @@
+### booking-api
+GET /health -> 200 {"ok":true,"service":"booking-api"}
+GET /api/resources -> 200 {"data":[{"id":1,"name":"Studio A","kind":"room","capacity":8,"created_at":"2026-12-25 15:27:18"},{"id":2,"name":"Patio Table 3","kind":"table","capacity":4,"created_at":
+GET /api/resources/1 -> 200 {"data":{"id":1,"name":"Studio A","kind":"room","capacity":8,"created_at":"2026-12-25 15:27:18"}}
+POST /api/resources -> 201 {"data":{"id":3,"name":"X","kind":"room","capacity":4,"created_at":"2026-12-25 15:27:19"}}
+PATCH /api/resources/3 -> 200 {"data":{"id":3,"name":"X","kind":"room","capacity":9,"created_at":"2026-12-25 15:27:19"}}
+DELETE /api/resources/3 -> 204 
+GET /api/slots -> 200 {"data":[{"id":1,"resource_id":1,"label":"Morning block","start_time":"09:00","end_time":"12:00"},{"id":2,"resource_id":1,"label":"Afternoon block","start_time":"14:00","
+POST /api/slots -> 201 {"data":{"id":4,"resource_id":1,"label":"L","start_time":"99:99","end_time":"08:00"}}
+DELETE /api/slots/4 -> 204 
+POST /api/bookings -> 201 {"data":{"id":1,"resource_id":1,"slot_id":null,"guest_name":"G","start_at":"2027-01-01T09:00:00Z","end_at":"2027-01-01T10:00:00Z","status":"pending","notes":null,"created
+POST /api/bookings -> 409 {"error":"Booking conflict","conflict":{"id":1,"guest_name":"G","start_at":"2027-01-01T09:00:00Z","end_at":"2027-01-01T10:00:00Z"}}
+GET /api/bookings -> 200 {"data":[{"id":1,"resource_id":1,"slot_id":null,"guest_name":"G","start_at":"2027-01-01T09:00:00Z","end_at":"2027-01-01T10:00:00Z","status":"pending","notes":null,"create
+GET /api/bookings/1 -> 200 {"data":{"id":1,"resource_id":1,"slot_id":null,"guest_name":"G","start_at":"2027-01-01T09:00:00Z","end_at":"2027-01-01T10:00:00Z","status":"pending","notes":null,"created
+PATCH /api/bookings/1 -> 400 {"error":"Invalid status transition","from":"pending","to":"completed","allowed":["confirmed","cancelled"]}
+DELETE /api/resources/1 -> 500 {"error":"Internal server error"}
+POST /api/bookings -> 201 {"data":{"id":2,"resource_id":1,"slot_id":null,"guest_name":"G","start_at":"bukan-tanggal","end_at":"bukan-tanggal","status":"pending","notes":null,"created_at":"2026-12-
+DELETE /api/bookings/1 -> 200 {"data":{"id":1,"resource_id":1,"slot_id":null,"guest_name":"G","start_at":"2027-01-01T09:00:00Z","end_at":"2027-01-01T10:00:00Z","status":"cancelled","notes":null,"creat
+DELETE /api/bookings/1 -> 204 
+LOG Booking API listening on http://localhost:3102
+Error: FOREIGN KEY constraint failed
+    at <folder-evaluasi>/booking-api/src/routes/resources.js:50:65
+    at Layer.handle [as handle_request] (<folder-evaluasi>/booking-api\node_modules\express\lib\router\layer.js:95:

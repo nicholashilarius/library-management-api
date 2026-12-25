@@ -1,0 +1,21 @@
+### library-management-api
+GET /health -> 200 {"success":true,"data":{"status":"ok"},"error":null}
+GET /books -> 200 {"success":true,"data":{"items":[],"pagination":{"page":1,"limit":10,"total":0,"totalPages":0}},"error":null}
+POST /books -> 201 {"success":true,"data":{"id":"f5bff5ef-d100-4771-b3be-b528d970c62d","createdAt":"2026-12-25T15:27:19.123Z","updatedAt":"2026-12-25T15:27:19.123Z","title":"T","author":"A"
+GET /books/f5bff5ef-d100-4771-b3be-b528d970c62d -> 200 {"success":true,"data":{"id":"f5bff5ef-d100-4771-b3be-b528d970c62d","createdAt":"2026-12-25T15:27:19.123Z","updatedAt":"2026-12-25T15:27:19.123Z","title":"T","author":"A"
+PATCH /books/f5bff5ef-d100-4771-b3be-b528d970c62d -> 200 {"success":true,"data":{"id":"f5bff5ef-d100-4771-b3be-b528d970c62d","createdAt":"2026-12-25T15:27:19.123Z","updatedAt":"2026-12-25T15:27:19.144Z","title":"T2","author":"A
+POST /members -> 201 {"success":true,"data":{"id":"173b0b8d-59c5-438e-9179-e3e1381b883a","createdAt":"2026-12-25T15:27:19.158Z","updatedAt":"2026-12-25T15:27:19.158Z","name":"N","email":"a@b.
+GET /members -> 200 {"success":true,"data":{"items":[{"id":"173b0b8d-59c5-438e-9179-e3e1381b883a","createdAt":"2026-12-25T15:27:19.158Z","updatedAt":"2026-12-25T15:27:19.158Z","name":"N","em
+GET /members/173b0b8d-59c5-438e-9179-e3e1381b883a -> 200 {"success":true,"data":{"id":"173b0b8d-59c5-438e-9179-e3e1381b883a","createdAt":"2026-12-25T15:27:19.158Z","updatedAt":"2026-12-25T15:27:19.158Z","name":"N","email":"a@b.
+PATCH /members/173b0b8d-59c5-438e-9179-e3e1381b883a -> 200 {"success":true,"data":{"id":"173b0b8d-59c5-438e-9179-e3e1381b883a","createdAt":"2026-12-25T15:27:19.158Z","updatedAt":"2026-12-25T15:27:19.180Z","name":"N","email":"a@b.
+POST /loans -> 201 {"success":true,"data":{"id":"19f7b54a-0f62-4cf0-83cb-eb518f962fae","createdAt":"2026-12-25T15:27:19.193Z","updatedAt":"2026-12-25T15:27:19.193Z","bookId":"f5bff5ef-d100-
+GET /loans -> 200 {"success":true,"data":{"items":[{"id":"19f7b54a-0f62-4cf0-83cb-eb518f962fae","createdAt":"2026-12-25T15:27:19.193Z","updatedAt":"2026-12-25T15:27:19.193Z","bookId":"f5bf
+DELETE /books/f5bff5ef-d100-4771-b3be-b528d970c62d -> 409 {"success":false,"data":null,"error":{"message":"A book with active loans cannot be deleted","details":null}}
+POST /loans/19f7b54a-0f62-4cf0-83cb-eb518f962fae/return -> 200 {"success":true,"data":{"id":"19f7b54a-0f62-4cf0-83cb-eb518f962fae","createdAt":"2026-12-25T15:27:19.193Z","updatedAt":"2026-12-25T15:27:19.242Z","bookId":"f5bff5ef-d100-
+POST /loans/19f7b54a-0f62-4cf0-83cb-eb518f962fae/return -> 409 {"success":false,"data":null,"error":{"message":"This loan has already been returned","details":null}}
+DELETE /books/f5bff5ef-d100-4771-b3be-b528d970c62d -> 204 
+DELETE /members/173b0b8d-59c5-438e-9179-e3e1381b883a -> 204 
+POST /books -> 400 {"success":false,"data":null,"error":{"message":"Request validation failed","details":[{"field":"title","message":"Invalid input: expected string, received undefined"},{"
+GET /books?limit=0 -> 400 {"success":false,"data":null,"error":{"message":"Invalid query parameters","details":[{"field":"limit","message":"Must be an integer between 1 and 100"}]}}
+LOG Library API listening at http://localhost:3101/api/v1
+
