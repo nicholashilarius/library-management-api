@@ -259,3 +259,17 @@ Pesan berikutnya hanya berisi alamat noreply GitHub (tidak disalin ke log ini).
 **Yang dikerjakan AI:** memeriksa riwayat commit pengerjaan untuk email pribadi, NIM, nama folder laptop, dan token (tidak ditemukan), lalu menyiapkan pengunggahan ke https://github.com/nicholashilarius/library-management-api, repo kosong yang dibuat mahasiswa.
 
 **Keputusan mahasiswa:** menyetujui semua commit diunggah, termasuk `CLAUDE.md` dan log ini. Laporan Word tidak diunggah.
+
+## 27 Desember 2026 - Alasan tinjauan Tahap 4, 5, dan 7
+
+**Alat dan model:** Claude Code (aplikasi desktop, tab Code), model Claude Opus 5.6.
+
+**Jawaban mahasiswa (utuh), dipilih dari tiga pilihan yang diberikan AI untuk setiap tahap:**
+
+> 4. A. Tugasnya membuat dokumentasi dan tes, bukan memperbaiki API
+> 5. A. Dengan konteks, 10 dari 10 kerusakan ketahuan. Tanpa konteks 9 dari 10
+> 7. A. Kerusakan yang ketahuan naik dari 377 menjadi 410 dari 413
+
+**Yang dikerjakan AI:** menyusun jawaban itu menjadi kalimat di Tabel 8 laporan, dan menulis di laporan bahwa sebagian jawaban dipilih dari pilihan yang diberikan AI.
+
+**Keputusan mahasiswa:** alasan di atas dipakai untuk tinjauan Tahap 4, 5, dan 7.
