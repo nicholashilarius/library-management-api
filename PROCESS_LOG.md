@@ -247,3 +247,15 @@ Pesan berikutnya hanya berisi alamat noreply GitHub (tidak disalin ke log ini).
 - Percobaan uji pertama gagal karena memori komputer habis saat `npm ci`. Uji diulang dalam satu proses dengan salinan `node_modules`.
 
 **Keputusan mahasiswa:** data hilang adalah masalah yang paling mengganggu; 70 rekaman masih kurang lengkap; setuju 12 temuan hanya dicatat; konteks membantu; dokumentasi mudah dipahami karena endpoint dikelompokkan; percaya pada tes setelah diperkuat; kerentanan tinggi harus diperbaiki.
+
+## 27 Desember 2026 - Pengunggahan ke GitHub
+
+**Alat dan model:** Claude Code (aplikasi desktop, tab Code), model Claude Opus 5.6.
+
+**Prompt mahasiswa (utuh):**
+
+> Ya, unggah semuanya / Saya unggah setelah Anda mengirim tautan repo kosong; laporan Word tidak ikut
+
+**Yang dikerjakan AI:** memeriksa riwayat commit pengerjaan untuk email pribadi, NIM, nama folder laptop, dan token (tidak ditemukan), lalu menyiapkan pengunggahan ke https://github.com/nicholashilarius/library-management-api, repo kosong yang dibuat mahasiswa.
+
+**Keputusan mahasiswa:** menyetujui semua commit diunggah, termasuk `CLAUDE.md` dan log ini. Laporan Word tidak diunggah.
