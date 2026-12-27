@@ -235,13 +235,15 @@ Pesan berikutnya hanya berisi alamat noreply GitHub (tidak disalin ke log ini).
 
 > Perbarui body-parser / Saya naikkan satu paket itu, lalu ulangi 217 tes dan 70 perbandingan
 
+> Mudah dipahami (jawaban untuk Tahap 6, dengan alasan yang dipilih dari daftar AI: "A. Endpoint dikelompokkan: Sistem, Buku, Anggota, Peminjaman")
+
 **Yang dikerjakan AI:**
 1. Menjelaskan temuan Tahap 3 dan menjalankan ulang masalah data hilang di salinan proyek: 10 buku dikirim bersamaan dan semua dijawab 201, tetapi hanya 1 tersimpan, pada 5 dari 5 putaran.
-2. Menolak mengarang pendapat mahasiswa, lalu memberi pilihan jawaban singkat per tahap. Lima jawaban bernomor dipasangkan AI ke Tahap 3, 4, 5, 7, dan 8 berdasarkan pilihannya. Kalimatnya disusun AI. Tahap 6 belum dijawab.
+2. Menolak mengarang pendapat mahasiswa, lalu memberi pilihan jawaban singkat per tahap. Lima jawaban bernomor dipasangkan AI ke Tahap 3, 4, 5, 7, dan 8 berdasarkan pilihannya. Tahap 6 dijawab terpisah. Kalimatnya disusun AI.
 3. Menaikkan `body-parser` dari 2.3.0 ke 2.4.0. Setelah itu 217 tes lulus dan 70 respons identik.
 
 **Kesalahan atau kendala:**
 - AI membiarkan kerentanan tinggi itu sampai verifikasi akhir. Mahasiswa yang menilai seharusnya diperbaiki.
 - Percobaan uji pertama gagal karena memori komputer habis saat `npm ci`. Uji diulang dalam satu proses dengan salinan `node_modules`.
 
-**Keputusan mahasiswa:** data hilang adalah masalah yang paling mengganggu; 70 rekaman masih kurang lengkap; setuju 12 temuan hanya dicatat; konteks membantu; percaya pada tes setelah diperkuat; kerentanan tinggi harus diperbaiki.
+**Keputusan mahasiswa:** data hilang adalah masalah yang paling mengganggu; 70 rekaman masih kurang lengkap; setuju 12 temuan hanya dicatat; konteks membantu; dokumentasi mudah dipahami karena endpoint dikelompokkan; percaya pada tes setelah diperkuat; kerentanan tinggi harus diperbaiki.
