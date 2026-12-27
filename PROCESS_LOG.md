@@ -273,3 +273,17 @@ Pesan berikutnya hanya berisi alamat noreply GitHub (tidak disalin ke log ini).
 **Yang dikerjakan AI:** menyusun jawaban itu menjadi kalimat di Tabel 8 laporan, dan menulis di laporan bahwa sebagian jawaban dipilih dari pilihan yang diberikan AI.
 
 **Keputusan mahasiswa:** alasan di atas dipakai untuk tinjauan Tahap 4, 5, dan 7.
+
+## 27 Desember 2026 - Screenshot untuk laporan
+
+**Alat dan model:** Claude Code (aplikasi desktop, tab Code), model Claude Opus 5.6.
+
+**Prompt mahasiswa (utuh):**
+
+> kamu siapkan ss an nya dong
+
+**Yang dikerjakan:** AI menjalankan `npm run test:coverage` di terminal (217 lulus) dan menunjukkan bagian yang perlu dipotret. Mahasiswa mengambil sendiri tiga screenshot. AI memotong bagian yang memuat nama folder pribadi dan tampilan aplikasi, lalu menyisipkannya ke laporan.
+
+**Kendala:**
+- AI tidak dapat merekam jendela aplikasi Claude sendiri, sehingga screenshot diambil mahasiswa.
+- Screenshot tes yang pertama memuat baris ganda karena gangguan tampilan terminal. AI menemukannya dengan membandingkan gambar dan keluaran asli, lalu tes dijalankan dan dipotret ulang.
