@@ -37,5 +37,19 @@ Pemeriksa kecocokan diuji dengan merusak satu respons, dan kerusakan itu terdete
 
 - "Perilaku tidak berubah" berarti 70 permintaan yang direkam di Tahap 3 dijawab sama. Satu perbedaan yang disengaja: `/api-docs` dulu dijawab 404, sekarang menampilkan Swagger UI.
 - 12 temuan di `docs/analisis-kode.md` (T1 sampai T12) tidak diperbaiki, karena perilaku API tidak boleh berubah. Yang terberat: permintaan tulis yang bersamaan bisa menghilangkan data.
-- `npm audit`: 1 kerentanan tinggi dan 18 sedang, sama seperti di Tahap 6.
+- `npm audit`: 1 kerentanan tinggi dan 18 sedang, sama seperti di Tahap 6. Yang tinggi kemudian diperbaiki, lihat bagian berikut.
 - Verifikasi hanya dijalankan di satu laptop (Windows 11, Node.js 24).
+
+## Perbaikan setelah verifikasi (27 Desember 2026)
+
+Saat meninjau Tahap 8, mahasiswa menilai kerentanan tinggi pada `body-parser` (GHSA-27r3-jxmh-p828) seharusnya diperbaiki. Versinya dinaikkan dari 2.3.0 ke 2.4.0. Yang berubah hanya `package-lock.json`.
+
+| Pemeriksaan ulang | Hasil |
+| --- | --- |
+| Seluruh test | 217 lulus, 0 gagal |
+| Coverage | 98,67% baris, 99,44% cabang |
+| Perilaku API dibanding kode asli | 70 dari 70 respons identik |
+| `npm audit --omit=dev` | 0 kerentanan |
+| `npm audit` | 18 sedang, dari alat pengembangan |
+
+Bukti: `bukti/perbaikan-body-parser/hasil.txt`. Pengujian memakai salinan `node_modules`, bukan pemasangan dari nol, karena `npm ci` berhenti kehabisan memori. Uji Swagger dan uji mutasi tidak diulang.

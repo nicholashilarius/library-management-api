@@ -1,0 +1,16 @@
+Perbaikan body-parser 2.3.0 -> 2.4.0 (GHSA-27r3-jxmh-p828), 27 Desember 2026
+
+$ npm test -- --coverage --runInBand
+All files               |   98.67 |    99.44 |   97.82 |   98.67 |                   
+  server.js             |       0 |        0 |       0 |       0 | 1-4               
+Test Suites: 5 passed, 5 total
+Tests:       217 passed, 217 total
+
+$ diff bukti/tahap-3/respons-normal.json <rekaman setelah perbaikan>
+(tidak ada perbedaan: 70 respons identik)
+
+$ npm audit --omit=dev
+found 0 vulnerabilities
+
+$ npm audit (termasuk alat pengembangan)
+18 moderate severity vulnerabilities

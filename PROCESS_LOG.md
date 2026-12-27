@@ -214,3 +214,34 @@ Pesan berikutnya hanya berisi alamat noreply GitHub (tidak disalin ke log ini).
 - Makalah dirujuk dari abstrak dan data terbitnya, tidak dibaca seluruhnya.
 
 **Keputusan mahasiswa:** meminta semua bab ditulis dalam format Word. Isi draf belum ditinjau.
+
+## 26-27 Desember 2026 - Tinjauan mahasiswa dan perbaikan body-parser
+
+**Alat dan model:** Claude Code (aplikasi desktop, tab Code), model Claude Opus 5.6.
+
+**Prompt dan jawaban mahasiswa yang membentuk tinjauan (utuh):**
+
+> Pandu tinjauan saya / Saya ajukan pertanyaan per tahap, Anda menjawab, lalu jawabannya masuk Tabel 8
+
+> Data hilang (pilihan atas pertanyaan masalah mana yang paling mengganggu)
+
+> disistem terlihat bukunya berhasil disimpan, pas dicari ga ada datanya hilang. ada masalahkan?
+
+> Saya kurang yakin (mengganti jawaban sebelumnya, "Cukup", tentang 70 rekaman)
+
+> kamu yang buat aja lah, bisa?
+
+> 1. A masih kurang lengkap 2. setuju 3. membantu 4. percaya 5. harusnya diperbaiki
+
+> Perbarui body-parser / Saya naikkan satu paket itu, lalu ulangi 217 tes dan 70 perbandingan
+
+**Yang dikerjakan AI:**
+1. Menjelaskan temuan Tahap 3 dan menjalankan ulang masalah data hilang di salinan proyek: 10 buku dikirim bersamaan dan semua dijawab 201, tetapi hanya 1 tersimpan, pada 5 dari 5 putaran.
+2. Menolak mengarang pendapat mahasiswa, lalu memberi pilihan jawaban singkat per tahap. Lima jawaban bernomor dipasangkan AI ke Tahap 3, 4, 5, 7, dan 8 berdasarkan pilihannya. Kalimatnya disusun AI. Tahap 6 belum dijawab.
+3. Menaikkan `body-parser` dari 2.3.0 ke 2.4.0. Setelah itu 217 tes lulus dan 70 respons identik.
+
+**Kesalahan atau kendala:**
+- AI membiarkan kerentanan tinggi itu sampai verifikasi akhir. Mahasiswa yang menilai seharusnya diperbaiki.
+- Percobaan uji pertama gagal karena memori komputer habis saat `npm ci`. Uji diulang dalam satu proses dengan salinan `node_modules`.
+
+**Keputusan mahasiswa:** data hilang adalah masalah yang paling mengganggu; 70 rekaman masih kurang lengkap; setuju 12 temuan hanya dicatat; konteks membantu; percaya pada tes setelah diperkuat; kerentanan tinggi harus diperbaiki.
